@@ -207,52 +207,32 @@ WEATHER = [
 ]
 
 RETRO = [
-
-
-    (0, 2, 'temperature | outside',
-     'i am not a satellite. look outside, $n.'),
-
-    (0, 2, 'seasons | winter | summer',
-     'winter: tapes hate cold. summer: i bake.'),
-    (0, 0, 'retro | old computer | nostalgia | history | 8 bit | 8-bit',
-     '1981: thin plastic keys and huge dreams. ~ '
-     'retro: when 1k was a lot and a tape was a garden.'),
-
-
-    (0, 0, 'load times | loading | the loading',
-     'an 8k program loads in two minutes of beeping. enjoy the song. ~ '
-     'load times: the true skill of the era was waiting.'),
-
-    (0, 0, 'spectrum | zx spectrum',
-     'the zx spectrum: my little brother. more colours, more k, no tape hum.'),
-
-    (0, 0, 'c64 | commodore',
-     'the c64: the neighbour with a better sound chip. still friends. ~ '
-     'commodore people had 64k. we had charm.'),
-
-    (0, 0, 'joke | funny | laugh | jokes',
-     'why did the tape load twice? the sinclair gods blinked. ~ '
-     'i told the computer a joke. it ran out of memory. ~ '
-     'loading finished. and that was the joke.'),
-
-    (0, 0, 'pacman | arcade | coin',
-     'arcade heroes ate pocket money. 10p a life, no save games.'),
-
-    (0, 0, 'amstrad | atari | bbc | vic',
-     'every box of the 80s had a soul. my favourite one beeps.'),
-
-    (0, 0, 'lotto | lottery | lucky',
-     '6 12 27 33 41. same odds as my last answer. :)'),
-
-    (0, 0, 'coffee | espresso',
-     'the coffee pack is a mug. i am out of beans. :)'),
-
-    (0, 0, 'how old',
-     'born 1981'),
-
-    (16, 0, '|',
-     'the retro pack has no answer to that either. ~ '
-     'not in the retro bank. ask about games, tapes, the spectrum or a joke.'),
+    (0, 0, 'retro | old computer | nostalgia | history | 8 bit',
+     '1981: tiny memory, clever tricks and tape loading.'),
+    (0, 0, 'load times | loading | tape',
+     'loading finished. that was the game.'),
+    (0, 0, 'spectrum | zx spectrum | c64 | commodore | atari',
+     'the 8-bit family: different machines, same big dreams.'),
+    (0, 0, 'joke | funny | laugh',
+     'why did the tape load twice? the sinclair gods blinked.'),
+    (0, 2, 'number game | guess a number',
+     'think of a number from 1 to 10. i will narrow it down.'),
+    (0, 2, 'riddle | puzzle | riddle game',
+     'riddle: what has a face and two hands but no arms?'),
+    (0, 2, 'true or false | quiz',
+     'round one: the zx81 uses a z80. true or false?'),
+    (0, 2, 'chess | chess game',
+     'give a move like e2 e4. i can track a simple game.'),
+    (0, 2, 'adventure | text adventure',
+     'you stand before a locked observatory. left is forest, right is tower.'),
+    (0, 2, 'left | forest',
+     'the forest hides a metal box. open it or leave it?'),
+    (0, 2, 'right | tower',
+     'the tower hears a weak signal. climb or listen?'),
+    (0, 2, 'players | multiplayer | true or false players',
+     'two or more players can answer each round. fastest correct answer wins.'),
+    (16, 2, '|',
+     'games: number, riddle, true or false, chess and adventure.')
 ]
 
 HELP_TEXT = (
