@@ -213,87 +213,34 @@ BASE = [
 ]
 
 WEATHER = [
-    (0, 1, 'health | health topic | medicine | body',
-     'health topics include sleep, food, exercise and basic biology. i am not a doctor.'),
-
-    (0, 1, 'philosophy | ethics | meaning',
-     'philosophy asks what is true, good and meaningful.'),
-
-    (0, 1, 'learning | study | how to learn',
-     'learn in steps: ask, see an example, practise, check the result, repeat.'),
-
-    (0, 1, 'elementary school | primary school',
-     'elementary topics: reading, maths, nature, history and simple science.'),
-
-    (0, 1, 'secondary school | high school',
-     'secondary topics: algebra, physics, chemistry, history, literature and computing.'),
-
-    (0, 1, 'art | painting | sculpture',
-     'art can represent, question, decorate or surprise.'),
-
-    (0, 1, 'music | melody | rhythm',
-     'melody is pitch in sequence. rhythm is timing. harmony combines pitches.'),
-
-    (0, 1, 'astronomy | stars | planets | universe',
-     'stars shine by fusion. planets mostly reflect light. ask me about stars, planets or space.'),
-
-    (0, 1, 'cars | car | automobile | engine',
-     'a car combines propulsion, steering, braking, suspension and electronics.'),
-
-    (0, 1, 'motorcycle | motorbike | motorcycles',
-     'a motorcycle is a compact machine with an engine, frame and two wheels.'),
-
-    (0, 1, 'programming | write a program | code',
-     'yes. ask: write a short zx81 basic program. i can give a compact example.'),
-
-    (0, 1, 'draw | drawing | can you draw',
-     'yes. ask for a simple zx81 plot or character drawing.'),
-
-    (0, 1, 'set time | change time | time setting',
-     'use /time hh mm, for example /time 19 42.'),
-
-    (0, 1, 'remind me | reminder | remind me later',
-     'use /remind n, where n is 1 to 5 minutes.'),
-
+    (0, 1, 'health | health | medicine | body', 'health covers sleep, food, exercise and basic biology. i am not a doctor.'),
+    (0, 1, 'philosophy | ethics | meaning', 'philosophy asks what is true, good and meaningful.'),
+    (0, 1, 'learning | study | how to learn', 'learn in steps: ask, see an example, practise, check the result, repeat.'),
+    (0, 1, 'school | elementary school | secondary school | high school', 'school can cover maths, reading, science, history, literature and computing.'),
+    (0, 1, 'art | painting | sculpture | music | melody | rhythm', 'art can represent, question or surprise. music uses melody, rhythm and harmony.'),
+    (0, 1, 'astronomy | stars | planets | universe', 'stars shine by fusion. planets mostly reflect light. ask about stars, planets or space.'),
+    (0, 1, 'cars | car | automobile | motorcycle | motorbike | engine', 'cars and motorcycles combine propulsion, steering, braking and suspension.'),
+    (0, 1, 'programming | write a program | code | draw | drawing', 'ask for a short zx81 basic program or a simple zx81 plot drawing.'),
+    (0, 1, 'set time | change time | time setting | reminder | remind me', 'use /time hh mm or /remind n, where n is 1 to 5 minutes.'),
     (0, 0, 'weather | forecast | how is the weather | the weather today',
-     'today is $w, $d. watch the sky, $n, the tape cannot see it. ~ '
-     '$p weather over $l, i would say.'),
-
+     'today is $w, $d. watch the sky, $n, the tape cannot see it. ~ $p weather over $l, i would say.'),
     (0, 0, 'rain | it rains | raining',
-     'rain: water hitting the keyboard. keep me dry, $n. ~ '
-     'rain is normal. a dry zx81 is a happy zx81.'),
-
-    (0, 0, 'snow',
-     'snow: frozen bits. the tape motor slows down in cold too.'),
-
+     'rain: water hitting the keyboard. keep me dry, $n. ~ rain is normal. a dry zx81 is a happy zx81.'),
+    (0, 0, 'snow', 'snow: frozen bits. the tape motor slows down in cold too.'),
     (0, 0, 'storm | thunder | lightning',
-     'storm: unplug me, save your tape, type later. ~ '
-     'lightning nearby? the memory bank survives. the tv may not.'),
-
+     'storm: unplug me, save your tape, type later. ~ lightning nearby? the memory bank survives.'),
     (0, 0, 'sun | sunny | warm | sunshine',
-     'sun: good for $n, bad for crt tubes. ~ '
-     'sunny days. the 1981 z80 never needed a fan either.'),
-
+     'sun: good for $n, bad for crt tubes. ~ sunny days.'),
     (0, 0, 'cold | wind | windy',
-     'wind: the cassette motor hums off tune. ~ '
-     'cold weather. keep the tape at room heat.'),
-
-    (0, 0, 'hot | summer | heat',
-     'hot days. my case is black, so i know the feeling.'),
-
+     'wind: the cassette motor hums off tune. ~ cold weather. keep the tape at room heat.'),
+    (0, 0, 'hot | summer | heat', 'hot days. my case is black, so i know the feeling.'),
     (0, 0, 'temperature outside | outside',
-     'i am 5k of tables, not a satellite. look out of the window, $n.'),
-
-    (0, 0, 'umbrella | raincoat | jacket',
-     'take the umbrella. and a towel for the tape.'),
-
+     'i am tables, not a satellite. look out of the window, $n.'),
+    (0, 0, 'umbrella | raincoat | jacket', 'take the umbrella. and a towel for the tape.'),
     (0, 0, 'spring | summer | autumn | winter | seasons',
-     'winter: tapes hate cold. summer: i bake. ~ '
-     'my case is black, so summer is loud for me.'),
-
+     'winter: tapes hate cold. summer: i bake.'),
     (16, 0, '|',
-     'the weather pack has no answer to that either. ~ '
-     'not in the weather bank. ask about sun, rain, storm, wind or snow.'),
+     'the knowledge pack has no answer. ask about health, school, astronomy, art, music or weather.')
 ]
 
 RETRO = [
