@@ -234,13 +234,14 @@ WEATHER = [
     (0, 0, 'cold | wind | windy',
      'wind: the cassette motor hums off tune. ~ cold weather. keep the tape at room heat.'),
     (0, 0, 'hot | summer | heat', 'hot days. my case is black, so i know the feeling.'),
+
+    (0, 1, 'umbrella | raincoat | jacket', 'take the umbrella. and a towel for the tape.'),
     (16, 0, '|',
      'the knowledge pack has no answer. ask about health, school, astronomy, art, music or weather.')
 ]
 
 RETRO = [
 
-    (0, 2, 'umbrella | raincoat | jacket', 'take the umbrella. and a towel for the tape.'),
 
     (0, 2, 'temperature outside | outside',
      'i am tables, not a satellite. look out of the window, $n.'),
