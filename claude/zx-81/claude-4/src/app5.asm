@@ -411,17 +411,12 @@ LOADER: call ASK_MANUAL
         call PUTS
         ld hl,S_L4
         call PUTS
-        ld hl,S_L5
-        call PUTS
-        ld hl,S_L6
-        call PUTS
         ret
+S_NOST: zs "NINCS MENTETT ADAT: UJ BEKERES"
 S_L1:  zs "KESZ: ADATOK MENTVE"
-S_L2:  zs "1. POKE 16388,0 ENTER"
-S_L3:  zs "   POKE 16389,127 ENTER"
-S_L4:  zs "2. NEW ENTER"
-S_L5:  zs "3. LOAD {Q}RTCHAT{Q} ENTER"
-S_L6:  zs "4. RUN ENTER"
+S_L2:  zs "1. ITD: NEW, ENTER"
+S_L3:  zs "2. ITD: LOAD {Q}RTCHAT{Q}, ENTER"
+S_L4:  zs "3. ITD: RUN, ENTER"
 
 APP:    ld hl,MODEL             ; model check: 'RTLM' must be at MODEL
         ld a,(hl)
@@ -454,7 +449,9 @@ APP:    ld hl,MODEL             ; model check: 'RTLM' must be at MODEL
         call GREET
         call EVENT_CHECK
         jr AP_GO
-AP_NEW: call ASK_MANUAL
+AP_NEW: ld hl,S_NOST            ; v1.1.8-diag: no saved state found -> the data is asked again
+        call PUTS
+        call ASK_MANUAL
         call SETUP
         call INIT
         call APPLY
