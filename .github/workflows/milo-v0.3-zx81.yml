@@ -1,0 +1,27 @@
+name: MILO v0.3 ZX81 build
+
+on:
+  push:
+    branches:
+      - milo/zx81-v0.3
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install z80
+      - run: python milo/zx-81/chatgpt-1/MILO_v0.3_ZX81_BUILD.py
+      - run: |
+          test -s milo/zx-81/chatgpt-1/MILO_v0.3_ZX81.t81
+          test -s milo/zx-81/chatgpt-1/MILO_v0.3_ZX81.p
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MILO_v0.3_ZX81
+          path: |
+            milo/zx-81/chatgpt-1/MILO_v0.3_ZX81.t81
+            milo/zx-81/chatgpt-1/MILO_v0.3_ZX81.p
