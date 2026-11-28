@@ -192,9 +192,6 @@ BASE = [
      'retro and life pack. press space. '
      'tape file: retro'),
 
-    (15, 0, 'health | philosophy | learning | school | art | music | astronomy | cars | motorcycle | programming | draw | time setting | reminder',
-     'knowledge pack on the tape. press space to load. tape file: weather'),
-
     (19, 0, 'topics | banks | data packs | what packs',
      '.'),
 
@@ -212,72 +209,58 @@ BASE = [
      'A tiny robot woke inside an old computer.#Its first message was simple: hello world. Its second was much stranger: please do not turn me off. ~'
      'On a silent planet, a child heard a signal from the stars.#The signal contained one sentence: we are listening too.'),
 
-| health topic | medicine | body',
-     'health topics include sleep, food, exercise and basic biology. i am not a doctor.'),
+    (15, 0, 'health | philosophy | learning | school | art | music | astronomy | cars | motorcycle | programming | draw | time setting | reminder',
+     'knowledge pack on the tape. press space to load. tape file: weather'),
 
-| ethics | meaning',
-     'philosophy asks what is true, good and meaningful.'),
-
-| study | how to learn',
-     'learn in steps: ask, see an example, practise, check the result, repeat.'),
-
-| primary school',
-     'elementary topics: reading, maths, nature, history and simple science.'),
-
-| high school',
-     'secondary topics: algebra, physics, chemistry, history, literature and computing.'),
-
-| painting | sculpture',
-     'art can represent, question, decorate or surprise.'),
-
-| melody | rhythm',
-     'melody is pitch in sequence. rhythm is timing. harmony combines pitches.'),
-
-| stars | planets | universe',
-     'stars shine by fusion. planets mostly reflect light. ask me about stars, planets or space.'),
-
-| car | automobile | engine',
-     'a car combines propulsion, steering, braking, suspension and electronics.'),
-
-| motorbike | motorcycles',
-     'a motorcycle is a compact machine with an engine, frame and two wheels.'),
-
-| write a program | code',
-     'yes. ask: write a short zx81 basic program. i can give a compact example.'),
-
-| drawing | can you draw',
-     'yes. ask for a simple zx81 plot or character drawing.'),
-
-| change time | time setting',
-     'use /time hh mm, for example /time 19 42.'),
-
-| reminder | remind me later',
-     'use /remind n, where n is 1 to 5 minutes.'),
-
-    (19, 0, 'topics | banks | data packs | what packs',
-     '.'),
     (16, 0, '|',
      'hmm. my base bank has no answer to that. ~ '
      'i did not catch that. try /topics or ask about me and my memory.')
 ]
 
-
 WEATHER = [
+    (0, 1, 'health | health topic | medicine | body',
+     'health topics include sleep, food, exercise and basic biology. i am not a doctor.'),
 
-    (0, 1, 'health 
-    (0, 1, 'philosophy 
-    (0, 1, 'learning 
-    (0, 1, 'elementary school 
-    (0, 1, 'secondary school 
-    (0, 1, 'art 
-    (0, 1, 'music 
-    (0, 1, 'astronomy 
-    (0, 1, 'cars 
-    (0, 1, 'motorcycle 
-    (0, 1, 'programming 
-    (0, 1, 'draw 
-    (0, 1, 'set time 
-    (0, 1, 'remind me     (0, 0, 'weather | forecast | how is the weather | the weather today',
+    (0, 1, 'philosophy | ethics | meaning',
+     'philosophy asks what is true, good and meaningful.'),
+
+    (0, 1, 'learning | study | how to learn',
+     'learn in steps: ask, see an example, practise, check the result, repeat.'),
+
+    (0, 1, 'elementary school | primary school',
+     'elementary topics: reading, maths, nature, history and simple science.'),
+
+    (0, 1, 'secondary school | high school',
+     'secondary topics: algebra, physics, chemistry, history, literature and computing.'),
+
+    (0, 1, 'art | painting | sculpture',
+     'art can represent, question, decorate or surprise.'),
+
+    (0, 1, 'music | melody | rhythm',
+     'melody is pitch in sequence. rhythm is timing. harmony combines pitches.'),
+
+    (0, 1, 'astronomy | stars | planets | universe',
+     'stars shine by fusion. planets mostly reflect light. ask me about stars, planets or space.'),
+
+    (0, 1, 'cars | car | automobile | engine',
+     'a car combines propulsion, steering, braking, suspension and electronics.'),
+
+    (0, 1, 'motorcycle | motorbike | motorcycles',
+     'a motorcycle is a compact machine with an engine, frame and two wheels.'),
+
+    (0, 1, 'programming | write a program | code',
+     'yes. ask: write a short zx81 basic program. i can give a compact example.'),
+
+    (0, 1, 'draw | drawing | can you draw',
+     'yes. ask for a simple zx81 plot or character drawing.'),
+
+    (0, 1, 'set time | change time | time setting',
+     'use /time hh mm, for example /time 19 42.'),
+
+    (0, 1, 'remind me | reminder | remind me later',
+     'use /remind n, where n is 1 to 5 minutes.'),
+
+    (0, 0, 'weather | forecast | how is the weather | the weather today',
      'today is $w, $d. watch the sky, $n, the tape cannot see it. ~ '
      '$p weather over $l, i would say.'),
 
