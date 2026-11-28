@@ -337,6 +337,7 @@ def enc(s):
             out.append(0x0D)
         elif ch == '@':
             out.append(0x9C)  # ZX81 inverse 0
+        elif ch in punct:
             out.append(punct[ch])
         else:
             raise SystemExit('corpus char not encodable: %r' % ch)
