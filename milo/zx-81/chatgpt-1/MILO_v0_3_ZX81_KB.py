@@ -200,31 +200,17 @@ BASE = [
 ]
 
 WEATHER = [
-    (0, 1, 'health | health | medicine | body', 'health: sleep, food, exercise and basic biology. not medical advice.'),
+    (0, 1, 'health | medicine | body', 'health: sleep, food, exercise and basic biology. not medical advice.'),
     (0, 1, 'philosophy | ethics | meaning', 'philosophy asks what is true, good and meaningful.'),
-    (0, 1, 'learning | study | how to learn', 'learn: ask, see, practise, check, repeat.'),
-    (0, 1, 'school | elementary school | secondary school | high school', 'school: maths, reading, science, history and computing.'),
+    (0, 1, 'learning | study | school | elementary | secondary', 'learn: ask, see, practise, check, repeat. school covers maths, science, history, art and computing.'),
     (0, 1, 'art | painting | sculpture | music | melody | rhythm', 'art can question or surprise. music uses melody, rhythm and harmony.'),
     (0, 1, 'astronomy | stars | planets | universe', 'stars shine by fusion. planets mostly reflect light.'),
-    (0, 1, 'cars | car | automobile | motorcycle | motorbike | engine', 'cars and motorcycles: propulsion, steering, braking, suspension.'),
-    (0, 1, 'programming | write a program | code | draw | drawing', 'ask for a short zx81 basic program or plot drawing.'),
-    (0, 1, 'set time | change time | time setting | reminder | remind me', 'use /time hh mm or /remind n, 1 to 5 minutes.'),
-    (0, 0, 'weather | forecast | how is the weather | the weather today',
-     'today is $w, $d. watch the sky, $n, the tape cannot see it. ~ $p weather over $l, i would say.'),
-    (0, 0, 'rain | it rains | raining',
-     'rain: water hitting the keyboard. keep me dry, $n. ~ rain is normal. a dry zx81 is a happy zx81.'),
-    (0, 0, 'snow', 'snow: frozen bits. the tape motor slows down in cold too.'),
-    (0, 0, 'storm | thunder | lightning',
-     'storm: unplug me, save your tape, type later. ~ lightning nearby? the memory bank survives.'),
-    (0, 0, 'sun | sunny | warm | sunshine',
-     'sun: good for $n, bad for crt tubes. ~ sunny days.'),
-    (0, 0, 'cold | wind | windy',
-     'wind: the cassette motor hums off tune. ~ cold weather. keep the tape at room heat.'),
-    (0, 0, 'hot | summer | heat', 'hot days. my case is black, so i know the feeling.'),
-
-    (0, 1, 'umbrella | raincoat | jacket', 'take the umbrella.'),
-    (16, 0, '|',
-     'the knowledge pack has no answer. ask about health, school, astronomy, art, music or weather.')
+    (0, 1, 'cars | automobile | motorcycle | motorbike | engines', 'cars and motorcycles combine propulsion, steering, braking and suspension.'),
+    (0, 1, 'programming | code | draw | drawing | zx81 basic', 'ask for a short zx81 basic program or a simple plot drawing.'),
+    (0, 1, 'set time | change time | time setting | reminder | remind me', 'use /time hh mm or /remind n, where n is 1 to 5 minutes.'),
+    (0, 0, 'weather | rain | snow | storm | sunny',
+     'weather is outside my tape. look out of the window, $n.'),
+    (16, 0, '|', 'knowledge pack loaded: health, philosophy, learning, school, art, music, astronomy, cars, programming and drawing.')
 ]
 
 RETRO = [
