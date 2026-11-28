@@ -244,7 +244,7 @@ RETRO = [
 
 
     (0, 2, 'temperature outside | outside',
-     'i am tables, not a satellite. look out of the window, $n.'),
+     'i am not a satellite. look outside, $n.'),
 
     (0, 2, 'spring | summer | autumn | winter | seasons',
      'winter: tapes hate cold. summer: i bake.'),
