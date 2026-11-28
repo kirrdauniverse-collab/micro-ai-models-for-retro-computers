@@ -234,16 +234,19 @@ WEATHER = [
     (0, 0, 'cold | wind | windy',
      'wind: the cassette motor hums off tune. ~ cold weather. keep the tape at room heat.'),
     (0, 0, 'hot | summer | heat', 'hot days. my case is black, so i know the feeling.'),
-    (0, 0, 'temperature outside | outside',
-     'i am tables, not a satellite. look out of the window, $n.'),
-    (0, 0, 'umbrella | raincoat | jacket', 'take the umbrella. and a towel for the tape.'),
-    (0, 0, 'spring | summer | autumn | winter | seasons',
-     'winter: tapes hate cold. summer: i bake.'),
     (16, 0, '|',
      'the knowledge pack has no answer. ask about health, school, astronomy, art, music or weather.')
 ]
 
 RETRO = [
+
+    (0, 2, 'umbrella | raincoat | jacket', 'take the umbrella. and a towel for the tape.'),
+
+    (0, 2, 'temperature outside | outside',
+     'i am tables, not a satellite. look out of the window, $n.'),
+
+    (0, 2, 'spring | summer | autumn | winter | seasons',
+     'winter: tapes hate cold. summer: i bake.'),
     (0, 0, 'retro | old computer | nostalgia | history | 8 bit | 8-bit',
      '1981: thin plastic keys and huge dreams. ~ '
      'retro: when 1k was a lot and a tape was a garden.'),
