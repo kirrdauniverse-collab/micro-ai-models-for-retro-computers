@@ -213,15 +213,15 @@ BASE = [
 ]
 
 WEATHER = [
-    (0, 1, 'health | health | medicine | body', 'health covers sleep, food, exercise and basic biology. i am not a doctor.'),
+    (0, 1, 'health | health | medicine | body', 'health: sleep, food, exercise and basic biology. not medical advice.'),
     (0, 1, 'philosophy | ethics | meaning', 'philosophy asks what is true, good and meaningful.'),
-    (0, 1, 'learning | study | how to learn', 'learn in steps: ask, see an example, practise, check the result, repeat.'),
-    (0, 1, 'school | elementary school | secondary school | high school', 'school can cover maths, reading, science, history, literature and computing.'),
-    (0, 1, 'art | painting | sculpture | music | melody | rhythm', 'art can represent, question or surprise. music uses melody, rhythm and harmony.'),
-    (0, 1, 'astronomy | stars | planets | universe', 'stars shine by fusion. planets mostly reflect light. ask about stars, planets or space.'),
-    (0, 1, 'cars | car | automobile | motorcycle | motorbike | engine', 'cars and motorcycles combine propulsion, steering, braking and suspension.'),
-    (0, 1, 'programming | write a program | code | draw | drawing', 'ask for a short zx81 basic program or a simple zx81 plot drawing.'),
-    (0, 1, 'set time | change time | time setting | reminder | remind me', 'use /time hh mm or /remind n, where n is 1 to 5 minutes.'),
+    (0, 1, 'learning | study | how to learn', 'learn: ask, see, practise, check, repeat.'),
+    (0, 1, 'school | elementary school | secondary school | high school', 'school: maths, reading, science, history and computing.'),
+    (0, 1, 'art | painting | sculpture | music | melody | rhythm', 'art can question or surprise. music uses melody, rhythm and harmony.'),
+    (0, 1, 'astronomy | stars | planets | universe', 'stars shine by fusion. planets mostly reflect light.'),
+    (0, 1, 'cars | car | automobile | motorcycle | motorbike | engine', 'cars and motorcycles: propulsion, steering, braking, suspension.'),
+    (0, 1, 'programming | write a program | code | draw | drawing', 'ask for a short zx81 basic program or plot drawing.'),
+    (0, 1, 'set time | change time | time setting | reminder | remind me', 'use /time hh mm or /remind n, 1 to 5 minutes.'),
     (0, 0, 'weather | forecast | how is the weather | the weather today',
      'today is $w, $d. watch the sky, $n, the tape cannot see it. ~ $p weather over $l, i would say.'),
     (0, 0, 'rain | it rains | raining',
