@@ -18,6 +18,14 @@ jobs:
       - run: |
           cd milo/zx-81/chatgpt-1
           python -c "from MILO_v0_3_ZX81_KB import bank_bytes, BASE, WEATHER, RETRO; print('BANKS', len(bank_bytes('BASE', BASE)), len(bank_bytes('WEATHER', WEATHER)), len(bank_bytes('RETRO', RETRO)))"
+          cd ../../..
+          python - <<'PY'
+          import importlib.util
+          p='pico-ai/retro-tinyllm/tools/ai16/zx81ai_kb.py'
+          spec=importlib.util.spec_from_file_location('oldkb',p)
+          m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+          print('OLD_BANKS', len(m.bank_bytes('BASE',m.BASE)), len(m.bank_bytes('WEATHER',m.WEATHER)), len(m.bank_bytes('RETRO',m.RETRO)))
+          PY
       - run: python milo/zx-81/chatgpt-1/MILO_v0.3_ZX81_BUILD.py
       - run: |
           test -s milo/zx-81/chatgpt-1/MILO_v0.3_ZX81.t81
