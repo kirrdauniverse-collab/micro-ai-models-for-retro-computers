@@ -151,9 +151,8 @@ BASE = [
      '.'),
 
 
-    (0, 0, 'what is a zx81 | the zx81 | this machine | about zx81',
-     'the zx81: a 3.25 mhz z80, 1k built in, 16k pack, born 1981. ~ '
-     'one kilo of ram. the rest is tape and hope.'),
+    (0, 0, 'zx81 | this machine',
+     'zx81: a 3.25 mhz z80 with tiny memory and a 16k pack.'),
 
 
 
