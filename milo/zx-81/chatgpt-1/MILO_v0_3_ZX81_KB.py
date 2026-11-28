@@ -151,8 +151,8 @@ BASE = [
      '.'),
 
 
-    (0, 0, 'zx81 | this machine',
-     'zx81: a 3.25 mhz z80 with tiny memory and a 16k pack.'),
+    (0, 0, 'zx81',
+     'zx81: 3.25 mhz z80, tiny memory, 16k pack.'),
 
 
 
