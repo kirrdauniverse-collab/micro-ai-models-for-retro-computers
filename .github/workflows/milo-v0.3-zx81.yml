@@ -15,6 +15,9 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install z80
+      - run: |
+          cd milo/zx-81/chatgpt-1
+          python -c "from MILO_v0_3_ZX81_KB import bank_bytes, BASE, WEATHER, RETRO; print('BANKS', len(bank_bytes('BASE', BASE)), len(bank_bytes('WEATHER', WEATHER)), len(bank_bytes('RETRO', RETRO)))"
       - run: python milo/zx-81/chatgpt-1/MILO_v0.3_ZX81_BUILD.py
       - run: |
           test -s milo/zx-81/chatgpt-1/MILO_v0.3_ZX81.t81
