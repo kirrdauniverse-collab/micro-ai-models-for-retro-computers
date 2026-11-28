@@ -475,4 +475,3 @@ if __name__ == '__main__':
           % (dfile, dfile + 794))
     if dfile + 794 + 0x300 > 0x8000:
         raise SystemExit('NO 16K HEADROOM: shrink the corpus')
-:
