@@ -104,9 +104,6 @@ BASE = [
     (0, 0, 'hi | hello | hey | greetings | good morning | good evening',
      'hello $n. i am awake and ready. ~ greetings, $n. how can i help?'),
 
-    (0, 0, 'how are you | are you ok | are you well | are you alright',
-     'i am fine. 3.25 mhz, all quiet. and you, $n? ~ '
-     'running well. the memory bank holds. how are you, $n?'),
 
     (6, 0, 'i am fine | i feel good | i feel fine | i am great | '
      'i feel great | i am ok | feeling good | feeling fine | '
@@ -133,24 +130,14 @@ BASE = [
     (7, 0, 'what is my name | who am i | do you know me | my name',
      'your name is $n. ~ you are $n, as i remember.'),
 
-    (2, 0, 'i live in | i am from | my home is',
-     'noted: you live in $l. ~ $l. a nice place to type from.'),
 
-    (8, 0, 'where do i live | my home town | my town',
-     'you live in $l.'),
 
     (3, 0, 'i am a boy | i am a girl | i am a man | i am a woman | '
      'i am male | i am female',
      'noted. saved with your profile.'),
 
-    (9, 0, 'am i a boy | am i a girl | what is my gender',
-     'hearing you, you are a $g.'),
 
-    (4, 0, 'my birthday is',
-     'noted. your birthday is $b. i keep it safe.'),
 
-    (10, 0, 'when is my birthday | my birthday',
-     'your birthday is $b.'),
 
     (11, 0, 'what time is it | time is it | give me the time',
      'it is $t $p. ~ my clock says $t $p.'),
