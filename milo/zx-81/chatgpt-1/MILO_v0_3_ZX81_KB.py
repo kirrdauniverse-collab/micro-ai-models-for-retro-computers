@@ -111,11 +111,7 @@ BASE = [
      'good news, $n. i removed the old pain notes from my memory. ~ '
      'happy to hear it. the health notes are cleared.'),
 
-    (0, 0, 'thank | thanks | cheers',
-     'you are welcome, $n. ~ any time. the tape keeps rolling.'),
 
-    (18, 0, 'bye | goodbye | good night | farewell | see you',
-     'saving memory. bye $n. press play again any time.'),
 
     (17, 0, 'who are you | what are you | your name | introduce yourself',
      'i am zx81 ai. a small brain on a tape. ~ '
@@ -154,8 +150,6 @@ BASE = [
      'what do you remember | any notes',
      '.'),
 
-    (0, 0, 'i like you | i love you | you are nice | you are smart | good job',
-     'thank you $n. small brain, big heart. ~ thanks. i computed that too.'),
 
     (0, 0, 'what is a zx81 | the zx81 | this machine | about zx81',
      'the zx81: a 3.25 mhz z80, 1k built in, 16k pack, born 1981. ~ '
