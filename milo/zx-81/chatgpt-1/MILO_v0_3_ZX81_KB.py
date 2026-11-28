@@ -243,10 +243,10 @@ WEATHER = [
 RETRO = [
 
 
-    (0, 2, 'temperature outside | outside',
+    (0, 2, 'temperature | outside',
      'i am not a satellite. look outside, $n.'),
 
-    (0, 2, 'spring | summer | autumn | winter | seasons',
+    (0, 2, 'seasons | winter | summer',
      'winter: tapes hate cold. summer: i bake.'),
     (0, 0, 'retro | old computer | nostalgia | history | 8 bit | 8-bit',
      '1981: thin plastic keys and huge dreams. ~ '
