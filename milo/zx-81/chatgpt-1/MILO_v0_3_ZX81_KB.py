@@ -238,9 +238,9 @@ RETRO = [
 HELP_TEXT = (
     'type a line and press enter. #'
     'i learn facts: my name is, i live in, i feel. #'
-    'cmds: /help /topics /mem /temp n /reason n /quit #'
+    'cmds: /help /topics /time hh mm /remind n /mem /temp n /quit #'
     'shift+7 up, shift+6 down: one full page each. #'
-    'shift+0 erase. shift+keys give : ; ? / and more.')
+    'shift+0 erase. topics: health school art music astronomy retro games.')
 
 # MEM slot offsets (KEEP IN SYNC with the engine + test harness)
 MEM_MAGIC = 0
