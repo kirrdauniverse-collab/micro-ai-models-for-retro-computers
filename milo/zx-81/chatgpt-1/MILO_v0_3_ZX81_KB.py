@@ -38,18 +38,18 @@ Usage: python3 zx81ai_kb.py [out.bin]
 """
 import sys
 
-MEM_ADDR = 0x5918
-BASE_ADDR = 0x5A18
-PACK_WEATHER = 0x65A8
-PACK_RETRO = 0x6BD0
-TURBO_ADDR = 0x7290
-OUTBUF_ADDR = 0x72F0
-LINEIN_ADDR = 0x73F0
-MISC_ADDR = 0x7460
-HIST_ADDR = 0x7480
-WORK_END = 0x7903          # HIST ring end; the D-file is built from here
+MEM_ADDR = 0x5980
+BASE_ADDR = 0x5A80
+PACK_WEATHER = 0x6610
+PACK_RETRO = 0x6C38
+TURBO_ADDR = 0x72F8
+OUTBUF_ADDR = 0x7358
+LINEIN_ADDR = 0x7458
+MISC_ADDR = 0x74C8
+HIST_ADDR = 0x74E8
+WORK_END = 0x796B          # HIST ring end; the D-file is built from here
 
-PROMPT_RESERVE = 0x6A60     # parked prompts live in the weather slot tail
+PROMPT_RESERVE = 0x6AC8     # parked prompts live in the weather slot tail
 
 BANK_LIMITS = (
     ('base', BASE_ADDR, PACK_WEATHER),
@@ -60,18 +60,18 @@ NAME_LIMIT = 12
 
 # Help text pages are parked in the RETRO slot tail, behind the retro
 # records and in front of the inert RT-TURBO stub (one 128 B page each).
-HELP_C1 = 0x7100
-HELP_C2 = 0x7180
-HELP_C3 = 0x7200
+HELP_C1 = 0x7168
+HELP_C2 = 0x71E8
+HELP_C3 = 0x7268
 HELP_PAGE = 0x80
 PROMPT_SLOTS = (
     # parked boot prompts: (name, text, slot addr)
-    ('PH_HELP',  'want help with usage? (y/n)', 0x6A60),
-    ('PH_DATE',  'date? dd mm yy (like 21 11 26)', 0x6AA0),
-    ('PH_TIME',  'time? hh mm (like 9 30)', 0x6AE0),
-    ('PH_NAME',  'your name?', 0x6B20),
-    ('PH_CALL',  'how may i call you? (enter)', 0x6B60),
-    ('PH_CARE',  'last time you felt bad. all good now? (y/n)', 0x6BA0),
+    ('PH_HELP',  'want help with usage? (y/n)', 0x6AC8),
+    ('PH_DATE',  'date? dd mm yy (like 21 11 26)', 0x6B08),
+    ('PH_TIME',  'time? hh mm (like 9 30)', 0x6B48),
+    ('PH_NAME',  'your name?', 0x6B88),
+    ('PH_CALL',  'how may i call you? (enter)', 0x6BC8),
+    ('PH_CARE',  'last time you felt bad. all good now? (y/n)', 0x6C08),
 )
 
 # Boot help + /help, three pages of max 4 lines x 30 chars each.
