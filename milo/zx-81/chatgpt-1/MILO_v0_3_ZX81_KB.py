@@ -174,12 +174,7 @@ BASE = [
      'the zx81: a 3.25 mhz z80, 1k built in, 16k pack, born 1981. ~ '
      'one kilo of ram. the rest is tape and hope.'),
 
-    (0, 0, 'what is a tape | the tape | cassette | what is a cassette',
-     'a magnetic tape. my desk, my fridge and my long-term memory.'),
 
-    (0, 0, 'what is ai | artificial intelligence | are you alive | are you real',
-     'i am a pattern in a tape. close enough to thinking. ~ '
-     'my tables try their best. today they tried harder.'),
 
     (0, 0, 'mistral | who made you',
      'mistral built me'),
@@ -306,9 +301,6 @@ RETRO = [
      '1981: thin plastic keys and huge dreams. ~ '
      'retro: when 1k was a lot and a tape was a garden.'),
 
-    (0, 0, 'games | game | which games | play',
-     'chess, maze on tape, lunar lander. 30 seconds of loading each. ~ '
-     'games came on paper tape. type fast, the tv heats.'),
 
     (0, 0, 'load times | loading | the loading',
      'an 8k program loads in two minutes of beeping. enjoy the song. ~ '
