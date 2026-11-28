@@ -24,17 +24,17 @@
 ; assembler's verified subset are used here.
 
 ; ---------------------------------------------------------- addresses
-MEMADD     equ 0x5918      ; MEM slot (512 B, inside the image)
-BASEADD    equ 0x5A18      ; BASE bank
-PACKWADD   equ 0x65A8      ; WEATHER pack
-PACKRADD   equ 0x6BD0      ; RETRO pack
-TURBOADD   equ 0x7290      ; RT-TURBO reservation (inert, magic RTT1)
-OUTBUF     equ 0x72F0      ; 64 B scratch (status rows, composing)
+MEMADD     equ 0x5980      ; MEM slot (512 B, inside the image)
+BASEADD    equ 0x5A80      ; BASE bank
+PACKWADD   equ 0x6610      ; WEATHER pack
+PACKRADD   equ 0x6C38      ; RETRO pack
+TURBOADD   equ 0x72F8      ; RT-TURBO reservation (inert, magic RTT1)
+OUTBUF     equ 0x7358      ; 64 B scratch (status rows, composing)
 XL         equ OUTBUF+62   ; scratch pointer save L
 XH         equ OUTBUF+63
 VREMLO     equ OUTBUF+60     ; reminder deadline
 VREMHI     equ OUTBUF+61
-LINEIN     equ 0x73F0      ; 46 B editor buffer (ZX81 codes)
+LINEIN     equ 0x7458      ; 46 B editor buffer (ZX81 codes)
 VLEN       equ 0x7420      ; editor length
 VKPREV     equ 0x742B      ; key edge latch: 1 = key still held
 PNEXT      equ 0x742C      ; number parser position (u16)
@@ -42,15 +42,15 @@ PNCNT      equ 0x742E      ; number parser remaining chars
 KBRAW      equ 0x7422      ; 8 B raw keyboard rows
 VKSHIFT    equ 0x742A      ; shift held flag
 DOCBUF     equ 0x7430      ; 48 B normalized doc, zero-padded
-MISC       equ 0x7460      ; 24 B engine vars
+MISC       equ 0x74C8      ; 24 B engine vars
 SCR0       equ 0x7478      ; scratch bytes
 SCR1       equ 0x7479
 SCR2       equ 0x747A
 SCR3       equ 0x747B
 SCR6       equ 0x747C
 PTR0       equ 0x747E      ; 16-bit scratch ptr (0x747E..0x747F)
-HIST       equ 0x7480      ; ring of 35 slots x 33 B (len + 32 chars)
-WORKEND    equ 0x7903      ; first byte after HIST
+HIST       equ 0x74E8      ; ring of 35 slots x 33 B (len + 32 chars)
+WORKEND    equ 0x796B      ; first byte after HIST
 
 VSEED      equ MISC+0      ; u16 rng seed (seeded from FRAMES)
 VSEEDH     equ MISC+1
