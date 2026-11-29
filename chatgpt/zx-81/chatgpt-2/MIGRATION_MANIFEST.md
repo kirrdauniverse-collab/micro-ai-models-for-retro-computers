@@ -69,4 +69,5 @@ Each copied file was fetched from the destination branch and its Git blob SHA co
 | `host_reference_chat.py` | `3bb1da645963e7edae69c3e327055f6849a821c9` | MATCH |
 
 This confirms the copied UTF-8 files are identical Git objects. It does not validate any executable or cassette behavior.
-## Workspace relocation note (2026-11-29)\nThis workspace was moved from `chatgpt/zx-81/chatgpt-3/` to `chatgpt/zx-81/chatgpt-2/`. The migration branch name remains `migration/chatgpt-3-pio-co-ai-zx81` to preserve continuity. The workspace files and legacy materials were preserved during the move; these migration documents were reconciled to the new workspace identity.
+## Workspace relocation note (2026-11-29)
+This workspace was moved from `chatgpt/zx-81/chatgpt-3/` to `chatgpt/zx-81/chatgpt-2/`. The migration branch name remains `migration/chatgpt-3-pio-co-ai-zx81` to preserve continuity. The workspace files and legacy materials were preserved during the move; these migration documents were reconciled to the new workspace identity.
