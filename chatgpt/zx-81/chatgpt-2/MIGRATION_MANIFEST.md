@@ -1,12 +1,12 @@
-# ChatGPT 3 — migration manifest
+# ChatGPT 2 — migration manifest (relocated workspace)
 
 ## Destination
-`chatgpt/zx-81/chatgpt-3/` in `kirrdauniverse-collab/micro-ai-models-for-retro-computers`, branch `migration/chatgpt-3-pio-co-ai-zx81`.
+`chatgpt/zx-81/chatgpt-2/` in `kirrdauniverse-collab/micro-ai-models-for-retro-computers`, branch `migration/chatgpt-3-pio-co-ai-zx81` (branch name retained as migration history).
 
 ## Official new-work name
 **PICO AI**
 
-New ChatGPT-3 work uses the versioned pattern `PICO_AI_ZX81_16K_vMAJOR.MINOR.PATCH`. Historical PIOCO/TinyLLM source documents and binary strings remain preserved as legacy evidence; they are not silently rewritten. See `VERSIONING.md`.
+New ChatGPT-2 work uses the versioned pattern `PICO_AI_ZX81_16K_vMAJOR.MINOR.PATCH`. Historical PIOCO/TinyLLM source documents and binary strings remain preserved as legacy evidence; they are not silently rewritten. See `VERSIONING.md`.
 
 ## Source workspace
 - Repository: `kirrdauniverse-collab/PIOCO-AI-miniature-language-modell`
@@ -53,7 +53,7 @@ The baseline binaries retain older internal strings `PIOCO AI PROFILE OK` and `t
 ## Explicitly not migrated
 - `EightyOne_V141.zip` is an emulator distribution / test tool, not a ChatGPT-authored PICO AI deliverable. It remains with the user.
 - No source-repository files were deleted, renamed or modified.
-- No files from `chatgpt-1`, `chatgpt-2`, GLM, Grok or other model workspaces were copied or changed.
+- No files from `chatgpt-1`, GLM, Grok or other model workspaces were copied or changed. This workspace was subsequently relocated from `chatgpt-3` to `chatgpt-2` within this migration branch; the former destination path was removed.
 
 ## Destination verification
 Each copied file was fetched from the destination branch and its Git blob SHA compared to the source repository blob SHA. All seven comparisons matched exactly:
@@ -69,3 +69,4 @@ Each copied file was fetched from the destination branch and its Git blob SHA co
 | `host_reference_chat.py` | `3bb1da645963e7edae69c3e327055f6849a821c9` | MATCH |
 
 This confirms the copied UTF-8 files are identical Git objects. It does not validate any executable or cassette behavior.
+\n\n## Workspace relocation note (2026-11-29)\nThis workspace was moved from `chatgpt/zx-81/chatgpt-3/` to `chatgpt/zx-81/chatgpt-2/`. The migration branch name remains `migration/chatgpt-3-pio-co-ai-zx81` to preserve continuity. The workspace files and legacy materials were preserved during the move; these migration documents were reconciled to the new workspace identity.
