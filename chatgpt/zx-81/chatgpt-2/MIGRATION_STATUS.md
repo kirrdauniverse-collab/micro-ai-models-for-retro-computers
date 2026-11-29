@@ -1,14 +1,14 @@
-# ChatGPT 3 — migration status
+# ChatGPT 2 — migration status (relocated workspace)
 
 ## Status: PARTIAL — PICO AI baseline selected, binary transfer to GitHub remains outstanding
 
 ### Completed
-- Assigned this independent workspace as `chatgpt-3`; `chatgpt-1` already exists and `chatgpt-2` is reserved.
+- This workspace was originally assigned as `chatgpt-3`; it has since been relocated to `chatgpt-2`. `chatgpt-1` remains separate.
 - Copied all seven UTF-8 files from the legacy `CHATGPT/` directory into `legacy-chatgpt/`.
 - Created the required workspace documentation.
 - Compared all seven destination Git blob IDs with their original source blob IDs; all seven match exactly (see `MIGRATION_MANIFEST.md`).
 - Isolated all changes on branch `migration/chatgpt-3-pio-co-ai-zx81`; `main` and all other model workspaces are untouched.
-- Selected the CleanDisplay build as the official ChatGPT-3 baseline; exact T81 and ZIP-inner-T81 SHA-256 identity is verified locally. See `BASELINE.md`.
+- Selected the CleanDisplay build as the official baseline for this workspace; exact T81 and ZIP-inner-T81 SHA-256 identity is verified locally. See `BASELINE.md`.
 - Adopted **PICO AI** as the official product name for new work.
 - Adopted the versioned filename convention `PICO_AI_ZX81_16K_vMAJOR.MINOR.PATCH`.
 - Created local, byte-identical version-labelled copies `PICO_AI_ZX81_16K_v0.1.0.t81` and `PICO_AI_ZX81_16K_v0.1.0_build.zip`.
@@ -32,3 +32,4 @@ Add the exact baseline T81 and its companion build archive to `chatgpt/zx-81/cha
 
 ### Test status
 The baseline selection and byte-level identity checks have been performed. No fresh emulator or real-hardware test is claimed by this migration update.
+\n\n## Workspace relocation note (2026-11-29)\nWorkspace path: `chatgpt/zx-81/chatgpt-2/`. The branch name remains `migration/chatgpt-3-pio-co-ai-zx81` for migration continuity. The relocation was completed; this status document now reflects the destination identity.
