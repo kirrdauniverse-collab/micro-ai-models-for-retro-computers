@@ -28,7 +28,7 @@ The current binary still contains historical internal strings `PIOCO AI PROFILE 
 - A full source-to-binary reproducible build for CleanDisplay is not established by the companion ZIP alone.
 
 ### Required to finish
-Add the exact baseline T81 and its companion build archive to `chatgpt/zx-81/chatgpt-3/artifacts/` through a byte-preserving Git upload route. Verify committed bytes against the SHA-256 values in `BASELINE.md`.
+Add the exact baseline T81 and its companion build archive to `chatgpt/zx-81/chatgpt-2/artifacts/` through a byte-preserving Git upload route. Verify committed bytes against the SHA-256 values in `BASELINE.md`.
 
 ### Test status
 The baseline selection and byte-level identity checks have been performed. No fresh emulator or real-hardware test is claimed by this migration update.
