@@ -119,6 +119,10 @@ GEN_END:
 
 ; ---------- INIT: context window = spaces (model index 1), rand seed ----------
 INIT:
+        push af
+        ld a,43                 ; 'F': before INIT
+        call MARK
+        pop af
         ld hl,WIN
         ld (hl),1
         ld de,WIN+1

@@ -155,7 +155,11 @@ S_ON:   zs "BE "
 S_OFF:  zs "KI "
 
 ; RESTORE SETTINGS from the state (after INIT)
-APPLY:  ld a,(ST_TSH)
+APPLY:  push af
+        ld a,44                 ; 'G': before APPLY
+        call MARK
+        pop af
+        ld a,(ST_TSH)
         or a
         jr nz,AP_1
         ld a,1
@@ -369,7 +373,11 @@ REMEMBER:
 S_REM:  zs "EMLEKEZEM."
 
 ; GREETING after setup or restore
-GREET:  ld hl,S_HI
+GREET:  push af
+        ld a,45                 ; 'H': before GREET
+        call MARK
+        pop af
+        ld hl,S_HI
         call PUTS2
         ld hl,ST_NAME
         ld b,8
@@ -418,7 +426,11 @@ S_L2:  zs "1. ITD: NEW, ENTER"
 S_L3:  zs "2. ITD: LOAD {Q}RTCHAT{Q}, ENTER"
 S_L4:  zs "3. ITD: RUN, ENTER"
 
-APP:    ld hl,MODEL             ; model check: 'RTLM' must be at MODEL
+APP:    push af
+        ld a,38                 ; 'A' stage marker (v1.1.9-diag)
+        call MARK
+        pop af
+        ld hl,MODEL             ; model check: 'RTLM' must be at MODEL
         ld a,(hl)
         cp 'R'
         jp nz,NOMODEL
@@ -426,6 +438,10 @@ APP:    ld hl,MODEL             ; model check: 'RTLM' must be at MODEL
         ld a,(hl)
         cp 'T'
         jp nz,NOMODEL
+        push af
+        ld a,39                 ; 'B': before ST_LOAD
+        call MARK
+        pop af
         call ST_LOAD           ; read the saved state before the screen is cleared
         ld (RESTORED),a
         xor a
@@ -434,6 +450,10 @@ APP:    ld hl,MODEL             ; model check: 'RTLM' must be at MODEL
         ld hl,0
         ld (SESS_TOK),hl
         call TITLE
+        push af
+        ld a,40                 ; 'C': title done
+        call MARK
+        pop af
         ld a,(LDR_FLAG)
         or a
         jp nz,LOADER
@@ -449,17 +469,29 @@ APP:    ld hl,MODEL             ; model check: 'RTLM' must be at MODEL
         call GREET
         call EVENT_CHECK
         jr AP_GO
-AP_NEW: ld hl,S_NOST            ; v1.1.8-diag: no saved state found -> the data is asked again
+AP_NEW: push af
+        ld a,41                 ; 'D': new-data path
+        call MARK
+        pop af
+        ld hl,S_NOST            ; v1.1.8-diag: no saved state found -> the data is asked again
         call PUTS
         call ASK_MANUAL
         call SETUP
         call INIT
         call APPLY
         call GREET
-AP_GO:  call CH_OPEN            ; inverse header row with the time
+AP_GO:  push af
+        ld a,46                 ; 'I': chat loop, before input
+        call MARK
+        pop af
+        call CH_OPEN            ; inverse header row with the time
         ld hl,S_PROMPT
         call PUTS2
         call READ_LINE
+        push af
+        ld a,47                 ; 'J': input read, before HANDLE
+        call MARK
+        pop af
         call HANDLE
         cp 1
         jr z,AP_QUIT
@@ -467,6 +499,10 @@ AP_GO:  call CH_OPEN            ; inverse header row with the time
         jr z,AP_GO2
         ld hl,S_THINK           ; FAST mode blanks the picture while the reply is computed
         call PUTS
+        push af
+        ld a,48                 ; 'K': before GEN (reply)
+        call MARK
+        pop af
         call GEN
 AP_GO2: call CH_CLOSE           ; header row gets BE / KI / V
         jr AP_GO
@@ -475,6 +511,13 @@ AP_QUIT: call CH_CLOSE
         call QUITMSG
         ret
 S_PROMPT: zs "> "
+
+; MARK (v1.1.9-diag): A = ZX code written to D-file row 1, col 31; keeps all other registers
+MARK:   push hl
+        ld hl,DFILE+1+33+31
+        ld (hl),a
+        pop hl
+        ret
 
 NOMODEL: call CLS
         ld hl,S_NOMOD

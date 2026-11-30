@@ -71,7 +71,7 @@ TITLE:  call CLS
         call CLS
         ret
 S_BOX1:  zs "**************************"
-S_BOX2:  zs "*   CRICKET-81  V1.1.8   *"
+S_BOX2:  zs "*   CRICKET-81  V1.1.9   *"
 S_BOX3:  zs "*   ZX81 AI - CLAUDE-4   *"
 S_PRESS: zs "   BILLENTYU A FOLYTATAHOZ"
 
@@ -109,7 +109,11 @@ YN_Y:   ld a,1
         ret
 
 ; SETUP: weekday, date, hour, name, gender; then saves the state
-SETUP:  call SETUP_DATE
+SETUP:  push af
+        ld a,42                 ; 'E': before SETUP
+        call MARK
+        pop af
+        call SETUP_DATE
         jp SETUP_NAME
 
 SETUP_DATE: ld hl,S_Q_WD
