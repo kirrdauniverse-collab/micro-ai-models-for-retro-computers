@@ -1,12 +1,14 @@
 # Hol tart — grok-2
 
-2026-11-29. Név: SZIKRA.
+2026-11-30. Név: SZIKRA.
 
-A 0.4 lefagyott. Az oka a kiindulási kódban volt: veremcsere és rossz NXTLIN. Leírás: `dokumentacio/0.4-fagy.md`.
+A 0.5 elindult, kiírta a nevet, és ott maradt. A hurok nem olvasott billentyűt.
 
 Most ezt kell betölteni:
 
-- `kazettak/szikra-by-GROK-0.5.t81`
-- felirat, ha elindul: `16K  SZIKRA 0.5`
+- `kazettak/szikra-by-GROK-0.6.t81`
+- felirat: `16K  SZIKRA 0.6`
+- alatta: `PRESS A KEY`
+- egy gomb után: `I HEAR YOU`
 
-A 0.4 fájl megmaradt. A grok-1 vonalához nem nyúltam.
+A 0.4 és a 0.5 megmaradt. A grok-1 vonalához nem nyúltam.
