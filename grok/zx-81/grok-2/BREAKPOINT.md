@@ -1,14 +1,14 @@
 # Hol tart — grok-2
 
-2026-11-30. Név: SZIKRA.
+2026-12-01. Név: SZIKRA.
 
-A 0.5 elindult, kiírta a nevet, és ott maradt. A hurok nem olvasott billentyűt.
+A 0.6 egy gombra azt írta: I HEAR YOU. Beszélgetés nem volt.
 
 Most ezt kell betölteni:
 
-- `kazettak/szikra-by-GROK-0.6.t81`
-- felirat: `16K  SZIKRA 0.6`
-- alatta: `PRESS A KEY`
-- egy gomb után: `I HEAR YOU`
+- `kazettak/szikra-by-GROK-0.7.t81`
+- felirat: `16K  SZIKRA 0.7`
+- gomb 1–8 választ szót, SHIFT-tel kilenc menet, anélkül három
+- a kép: `LO 3` vagy `HI 9`, alatta `SKY NEAR STAR` és `WITH MARS`
 
-A 0.4 és a 0.5 megmaradt. A grok-1 vonalához nem nyúltam.
+A korábbi fájlok megmaradtak. A grok-1 vonalához nem nyúltam.
