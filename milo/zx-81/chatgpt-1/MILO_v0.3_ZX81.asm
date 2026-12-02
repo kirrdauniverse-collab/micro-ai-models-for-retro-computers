@@ -101,9 +101,9 @@ KUP        equ 0x82
 KDN        equ 0x83
 KTEMP      equ 0x84        ; shift+1..4 -> temperature 1..4 (0x84..0x87)
 KREAS      equ 0x88        ; shift+9 -> reasoning on/off
-HELPC1     equ 0x7100      ; help page 1 (parked in retro slot tail)
-HELPC2     equ 0x7180      ; help page 2
-HELPC3     equ 0x7200      ; help page 3
+HELPC1     equ 0x756B      ; help page 1 (parked in retro slot tail)
+HELPC2     equ 0x75EB      ; help page 2
+HELPC3     equ 0x766B      ; help page 3
 KEY_NONE   equ 0xFF
 
 ; ---------------------------------------------------------- entry
