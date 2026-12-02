@@ -35,20 +35,20 @@ XH         equ OUTBUF+63
 VREMLO     equ OUTBUF+60     ; reminder deadline
 VREMHI     equ OUTBUF+61
 LINEIN     equ 0x785B      ; 46 B editor buffer (ZX81 codes)
-VLEN       equ 0x7420      ; editor length
-VKPREV     equ 0x742B      ; key edge latch: 1 = key still held
-PNEXT      equ 0x742C      ; number parser position (u16)
-PNCNT      equ 0x742E      ; number parser remaining chars
-KBRAW      equ 0x7422      ; 8 B raw keyboard rows
-VKSHIFT    equ 0x742A      ; shift held flag
-DOCBUF     equ 0x7430      ; 48 B normalized doc, zero-padded
+VLEN       equ 0x779B      ; editor length
+VKPREV     equ 0x77A6      ; key edge latch: 1 = key still held
+PNEXT      equ 0x77A7      ; number parser position (u16)
+PNCNT      equ 0x77A9      ; number parser remaining chars
+KBRAW      equ 0x779D      ; 8 B raw keyboard rows
+VKSHIFT    equ 0x77A5      ; shift held flag
+DOCBUF     equ 0x77AB      ; 48 B normalized doc, zero-padded
 MISC       equ 0x78CB      ; 24 B engine vars
-SCR0       equ 0x7478      ; scratch bytes
-SCR1       equ 0x7479
-SCR2       equ 0x747A
-SCR3       equ 0x747B
-SCR6       equ 0x747C
-PTR0       equ 0x747E      ; 16-bit scratch ptr (0x747E..0x747F)
+SCR0       equ 0x78E3      ; scratch bytes
+SCR1       equ 0x78E4
+SCR2       equ 0x78E5
+SCR3       equ 0x78E6
+SCR6       equ 0x78E7
+PTR0       equ 0x78E8      ; 16-bit scratch ptr (0x747E..0x747F)
 HIST       equ 0x78EB      ; ring of 35 slots x 33 B (len + 32 chars)
 WORKEND    equ 0x7D6E      ; first byte after HIST
 
