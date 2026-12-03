@@ -1,14 +1,14 @@
 # Hol tart — grok-2
 
-2026-12-01. Név: SZIKRA.
+2026-12-03. Név: SZIKRA.
 
-A 0.6 egy gombra azt írta: I HEAR YOU. Beszélgetés nem volt.
+A 0.7 azonnal megállt. A `USR 16514` jó volt. Az új kód két bájttal arrébb került.
 
 Most ezt kell betölteni:
 
-- `kazettak/szikra-by-GROK-0.7.t81`
-- felirat: `16K  SZIKRA 0.7`
-- gomb 1–8 választ szót, SHIFT-tel kilenc menet, anélkül három
-- a kép: `LO 3` vagy `HI 9`, alatta `SKY NEAR STAR` és `WITH MARS`
+- `kazettak/szikra-by-GROK-0.8.t81`
+- felirat: `16K  SZIKRA 0.8`
+- a REM után három szóköz látszik: azok üres utasítások, nem elcsúszás
+- gomb 1–8, SHIFT-tel kilenc menet
 
-A korábbi fájlok megmaradtak. A grok-1 vonalához nem nyúltam.
+A 0.7 megmaradt, azt ne töltsd. A grok-1 vonalához nem nyúltam.

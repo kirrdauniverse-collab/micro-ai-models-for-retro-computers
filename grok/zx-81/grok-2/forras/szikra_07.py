@@ -12,7 +12,7 @@ import sys
 XOR = 0x3E
 MOTOR_AT = 0x1F5
 MOTOR_LEN = 160
-KEEP = 17
+KEEP = 15          # a három CALL után; a 17 a régi LD HL két bájtját is bent hagyta
 DICT_AT = 0x295
 ORG = 0x5400
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -369,7 +369,7 @@ def z80_think(code, labels, start, passes):
 def motor_tail():
     """A 0.6 kiírója, 0.7-es felirattal, utána ugrás a 0x5400-ra."""
     s1 = b"\x38\x3F\x2E\x30\x37\x26\x00"          # SZIKRA
-    s2 = zx("16K  SZIKRA 0.7") + b"\x00"
+    s2 = zx("16K  SZIKRA 0.8") + b"\x00"
     s3 = zx("1 TO 8  SHIFT HI") + b"\x00"
     # LD HL,S1; LD BC,4247; CALL PUTS; LD HL,S2; LD BC,42F0; CALL PUTS
     # LD HL,S3; LD BC,row10; CALL PUTS; JP 5400
@@ -390,7 +390,7 @@ def motor_tail():
 def assemble_motor():
     base = 0x4600 + KEEP
     s1 = zx("SZIKRA") + b"\x00"
-    s2 = zx("16K  SZIKRA 0.7") + b"\x00"
+    s2 = zx("16K  SZIKRA 0.8") + b"\x00"
     s3 = zx("1 TO 8  SHIFT HI") + b"\x00"
     # layout: code, then strings
     # PUTS is local
@@ -457,6 +457,8 @@ def main():
         raise SystemExit("nem a 0.6 motor")
     tail = assemble_motor()
     plain[KEEP:] = tail + bytes(MOTOR_LEN - KEEP - len(tail))
+    if plain[15] != 0x21 or plain[17] != 0x46:
+        raise SystemExit(f"rossz belépő: {plain[15:20].hex()}")
     enc = bytes(b ^ XOR for b in plain)
     if 0x80 in enc or 0xBE in plain:
         raise SystemExit("motor 0x80")
@@ -469,13 +471,13 @@ def main():
     src[DICT_AT:DICT_AT + len(code)] = encd
     if src.count(0x80) != 1 or src[-1] != 0x80:
         raise SystemExit("0x80 elcsúszott")
-    open(os.path.join(KAZ, "szikra-by-GROK-0.7.p"), "wb").write(src)
+    open(os.path.join(KAZ, "szikra-by-GROK-0.8.p"), "wb").write(src)
     name = bytes([0x38, 0x3F, 0x2E, 0x30, 0x37, 0x26 | 0x80])
     entry = bytearray(48)
     entry[0:6] = b"SZIKRA"
     size = str(len(src) + len(name)).encode()
     entry[32:32 + len(size)] = size
-    open(os.path.join(KAZ, "szikra-by-GROK-0.7.t81"), "wb").write(b"EO81" + bytes(entry) + name + bytes(src))
+    open(os.path.join(KAZ, "szikra-by-GROK-0.8.t81"), "wb").write(b"EO81" + bytes(entry) + name + bytes(src))
     print(f"motor {len(tail)} motorhely, motor {len(code)} a 0x5400-on")
     print("JUPIT 3", [WORDS[i].strip() for i in ref_think(0, 3)[1]])
     print("CAR 9", [WORDS[i].strip() for i in ref_think(5, 9)[1]])
