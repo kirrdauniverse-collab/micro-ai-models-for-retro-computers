@@ -2,13 +2,13 @@
 
 2026-12-03. Név: SZIKRA.
 
-A 0.7 azonnal megállt. A `USR 16514` jó volt. Az új kód két bájttal arrébb került.
+A 0.8 élt, de a felirat szétszórt volt, és csak számgombra szórt szavakat. Kérdezni nem lehetett.
 
 Most ezt kell betölteni:
 
-- `kazettak/szikra-by-GROK-0.8.t81`
-- felirat: `16K  SZIKRA 0.8`
-- a REM után három szóköz látszik: azok üres utasítások, nem elcsúszás
-- gomb 1–8, SHIFT-tel kilenc menet
+- `kazettak/szikra-by-GROK-0.9.t81`
+- felül: `SZIKRA 0.9` és `TYPE A WORD`
+- gépelés az ASK sorba, a 0 töröl, ENTER válaszol
+- a szavak lent: JUPIT MARS SKY STAR / ORBIT CAR ROAD FUEL
 
-A 0.7 megmaradt, azt ne töltsd. A grok-1 vonalához nem nyúltam.
+A 0.8 megmaradt. A grok-1 vonalához nem nyúltam.
