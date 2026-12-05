@@ -1,14 +1,14 @@
 # Hol tart — grok-2
 
-2026-12-03. Név: SZIKRA.
+2026-12-05. Név: SZIKRA.
 
-A 0.8 élt, de a felirat szétszórt volt, és csak számgombra szórt szavakat. Kérdezni nem lehetett.
+A 0.9 működött, de a válasz csak egymás mellé dobált szavakból állt.
 
 Most ezt kell betölteni:
 
-- `kazettak/szikra-by-GROK-0.9.t81`
-- felül: `SZIKRA 0.9` és `TYPE A WORD`
-- gépelés az ASK sorba, a 0 töröl, ENTER válaszol
-- a szavak lent: JUPIT MARS SKY STAR / ORBIT CAR ROAD FUEL
+- `kazettak/szikra-by-GROK-0.10.t81`
+- felül a név, alatta `0 DELETES  ENTER SENDS`
+- a `YOU` sorba gépelés, ENTER után az `ANS` sorban egy mondat
+- lent a szavak listája
 
-A 0.8 megmaradt. A grok-1 vonalához nem nyúltam.
+A 0.9 megmaradt. A grok-1 vonalához nem nyúltam.
