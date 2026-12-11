@@ -1,14 +1,12 @@
 # Hol tart — grok-2
 
-2026-12-05. Név: SZIKRA.
+2026-12-11. A modell neve SPARK.
 
-A 0.9 működött, de a válasz csak egymás mellé dobált szavakból állt.
+Ezt kell betölteni:
 
-Most ezt kell betölteni:
+- `kazettak/spark-by-GROK-0.11.t81`
+- felül `SPARK 0.11`, az idő, a nap, a hő
+- `YOU:` után gépelés, ENTER után a válasz a korábbiak alatt marad
+- SHIFT+0–4 hő, SHIFT+9 gondolkodás, SHIFT+6 és 7 lapozás
 
-- `kazettak/szikra-by-GROK-0.10.t81`
-- felül a név, alatta `0 DELETES  ENTER SENDS`
-- a `YOU` sorba gépelés, ENTER után az `ANS` sorban egy mondat
-- lent a szavak listája
-
-A 0.9 megmaradt. A grok-1 vonalához nem nyúltam.
+A 0.10 és a korábbi SZIKRA fájlok megmaradtak. A grok-1 vonalához nem nyúltam.
