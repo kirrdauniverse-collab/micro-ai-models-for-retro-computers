@@ -1,5 +1,6 @@
 ; app5.asm - chat loop: line input, keys, commands, keywords, main
 RESTORED equ $6197
+PRE_FLAG equ $61DB              ; 1 = predefined data (set by the builder for the test RTCHAT only)
 MT_P    equ $6194
 MT_I    equ $6196
 
@@ -459,6 +460,9 @@ APP:    push af
         jp nz,LOADER
         ld a,(TOPIC_ID)
         ld (TOPIC),a
+        ld a,(PRE_FLAG)         ; test build (v1.1.10-diag): predefined data, no prompts
+        or a
+        jp nz,PRESET
         ld a,(RESTORED)
         or a
         jr z,AP_NEW
@@ -511,6 +515,32 @@ AP_QUIT: call CH_CLOSE
         call QUITMSG
         ret
 S_PROMPT: zs "> "
+
+; PRESET (v1.1.10-diag test): USER, 1981-01-01, male, 12:00; then the normal engine start
+PRESET: ld hl,S_PRE_NAME
+        ld de,ST_NAME
+        ld bc,8
+        ldir
+        ld a,1
+        ld (ST_GEN),a
+        ld (ST_WD),a
+        ld (ST_DAY),a
+        ld (ST_MON),a
+        ld a,1
+        ld (ST_GRD),a
+        ld (ST_TSH),a
+        xor a
+        ld (ST_EVT),a
+        call ST_SAVE
+        ld a,12
+        ld e,0
+        call SET_CLOCK
+        call INIT
+        call APPLY
+        call GREET
+        call EVENT_CHECK
+        jp AP_GO
+S_PRE_NAME: db 58,56,42,55,0,0,0,0      ; USER (ZX codes, 0-padded)
 
 ; MARK (v1.1.9-diag): A = ZX code written to D-file row 1, col 31; keeps all other registers
 MARK:   push hl

@@ -14,6 +14,7 @@ blocks = []
 for name, model, tid in spec:
     mem, end = B.assemble(RT + '/models/' + model, lut, tid)
     if name == 'RTLOAD': mem[0x61DA] = 1      # LDR_FLAG: loader mode (asks data, then stops)
+    if name == 'RTCHAT': mem[0x61DB] = 1      # PRE_FLAG: test build, predefined USER / 1981-01-01 / male
     img = B.p_image(mem)
     assert len(img) == 15889 and img[0] == 0 and img[-1] == 0x80
     open(RT + '/dist/%s_%s.P' % (name, VT), 'wb').write(img)
