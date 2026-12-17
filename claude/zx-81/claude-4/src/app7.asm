@@ -414,7 +414,15 @@ CH_OPEN:
         ld hl,H_OPEN
         call HB_S
         call HB_PAD
+        push af
+        ld a,29                 ; '1': CH_OPEN header built
+        call MARK
+        pop af
         call CH_PUT
+        push af
+        ld a,30                 ; '2': CH_OPEN header copied to the log
+        call MARK
+        pop af
         jp NEWLINE
 
 ; CH_CLOSE: after each turn: rewrites the header row with the real numbers

@@ -44,6 +44,10 @@ CKD:    add a,28
 ; READ_LINE: fills INBUF (count + ZX codes), echoes via PUTC, ends on ENTER
 READ_LINE:
         call CK_CHECK
+        push af
+        ld a,32                 ; '4': READ_LINE started (before the first key wait)
+        call MARK
+        pop af
         xor a
         ld (INBUF),a
 RL:     call GETKEY
@@ -489,6 +493,10 @@ AP_GO:  push af
         call MARK
         pop af
         call CH_OPEN            ; inverse header row with the time
+        push af
+        ld a,31                 ; '3': before the prompt
+        call MARK
+        pop af
         ld hl,S_PROMPT
         call PUTS2
         call READ_LINE
