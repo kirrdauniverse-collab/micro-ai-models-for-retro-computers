@@ -416,12 +416,12 @@ CH_OPEN:
         call HB_PAD
         push af
         ld a,29                 ; '1': CH_OPEN header built
-        call MARK
+        call STEP
         pop af
         call CH_PUT
         push af
         ld a,30                 ; '2': CH_OPEN header copied to the log
-        call MARK
+        call STEP
         pop af
         jp NEWLINE
 

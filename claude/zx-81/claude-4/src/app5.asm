@@ -46,7 +46,7 @@ READ_LINE:
         call CK_CHECK
         push af
         ld a,32                 ; '4': READ_LINE started (before the first key wait)
-        call MARK
+        call STEP
         pop af
         xor a
         ld (INBUF),a
@@ -380,7 +380,7 @@ S_REM:  zs "EMLEKEZEM."
 ; GREETING after setup or restore
 GREET:  push af
         ld a,45                 ; 'H': before GREET
-        call MARK
+        call STEP
         pop af
         ld hl,S_HI
         call PUTS2
@@ -490,12 +490,12 @@ AP_NEW: push af
         call GREET
 AP_GO:  push af
         ld a,46                 ; 'I': chat loop, before input
-        call MARK
+        call STEP
         pop af
         call CH_OPEN            ; inverse header row with the time
         push af
         ld a,31                 ; '3': before the prompt
-        call MARK
+        call STEP
         pop af
         ld hl,S_PROMPT
         call PUTS2
@@ -546,6 +546,10 @@ PRESET: ld hl,S_PRE_NAME
         call INIT
         call APPLY
         call GREET
+        push af
+        ld a,33                 ; '5': before EVENT_CHECK
+        call STEP
+        pop af
         call EVENT_CHECK
         jp AP_GO
 S_PRE_NAME: db 58,56,42,55,0,0,0,0      ; USER (ZX codes, 0-padded)
@@ -555,6 +559,16 @@ MARK:   push hl
         ld hl,DFILE+1+33+31
         ld (hl),a
         pop hl
+        ret
+
+; STEP (v1.1.12-diag): MARK, then waits until a key is pressed and released (the program stops here)
+STEP:   call MARK
+STP1:   call KSCAN
+        cp K_NONE
+        jr z,STP1
+STP2:   call KSCAN
+        cp K_NONE
+        jr nz,STP2
         ret
 
 NOMODEL: call CLS
