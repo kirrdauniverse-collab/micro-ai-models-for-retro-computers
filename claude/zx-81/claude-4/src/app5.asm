@@ -514,8 +514,7 @@ AP_GO:  push af
         jr z,AP_QUIT
         cp 2
         jr z,AP_GO2
-        ld hl,S_THINK           ; FAST mode blanks the picture while the reply is computed
-        call PUTS
+        ; v1.1.17: THINKING... no longer printed in the chat (it takes a line)
         push af
         ld a,48                 ; 'K': before GEN (reply)
         call MARK
