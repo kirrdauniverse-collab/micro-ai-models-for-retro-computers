@@ -391,6 +391,7 @@ CP1:    ld a,(hl)
 ; CH_OPEN: before each prompt: writes the header row with the time and
 ; BE/KI/V placeholders, then starts a new log row for the input
 CH_OPEN:
+        ret                     ; BISECT (v1.1.13-diag): no chat header row, HDR_ON stays 0
         ld a,1
         ld (HDR_ON),a
         ld hl,0
