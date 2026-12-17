@@ -427,9 +427,9 @@ LOADER: call ASK_MANUAL
         ret
 S_NOST: zs "NO SAVED DATA: ENTER AGAIN"
 S_L1:  zs "DONE: DATA SAVED"
-S_L2:  zs "1. TYPE: NEW, ENTER"
-S_L3:  zs "2. TYPE: LOAD {Q}RTCHAT{Q}, ENTER"
-S_L4:  zs "3. TYPE: RUN, ENTER"
+S_L2:  zs "1. TYPE: LOAD {Q}RTCHAT{Q}, ENTER"
+S_L3:  zs "2. TYPE: RUN, ENTER"
+S_L4:  zs ""
 
 APP:    push af
         ld a,38                 ; 'A' stage marker (v1.1.9-diag)
@@ -520,7 +520,10 @@ AP_GO:  push af
         ld a,48                 ; 'K': before GEN (reply)
         call MARK
         pop af
+        ld hl,0                 ; v1.1.16: reply frames counter for the info line
+        ld (GFR),hl
         call GEN
+        call INFO
 AP_GO2: call CH_CLOSE           ; header row gets BE / KI / V
         jr AP_GO
 AP_QUIT: call CH_CLOSE
@@ -568,6 +571,64 @@ MARK:   push hl
 
 ; STEP (v1.1.12-diag): MARK, then waits until a key is pressed and released (the program stops here)
 STEP:   jp MARK                ; v1.1.14: stops removed, marks only
+
+; INFO (v1.1.16): one line after each reply: T hh:mm V ss S KI nn BE nn
+; (time, reply seconds, generated characters, typed characters)
+INFO:   ld hl,S_IT
+        call PUTS2
+        ld hl,(CLK_MIN)
+        call HM_SPLIT          ; A = hour, E = minute
+        push de
+        call PRN2
+        ld a,14                ; ':'
+        call PUTC
+        pop de
+        ld a,e
+        call PRN2
+        ld hl,S_IV
+        call PUTS2
+        ld hl,(GFR)
+        ld de,50               ; PAL frames per second
+        call DIVMOD            ; BC = seconds
+        ld a,b
+        or a
+        ld a,c
+        jr z,INF_S
+        ld a,99
+INF_S:  call PRN2
+        ld hl,S_IK
+        call PUTS2
+        ld a,(NOUT)
+        call PRN2
+        ld hl,S_IB
+        call PUTS2
+        ld a,(INBUF)
+        call PRN2
+        ld hl,S_IE
+        jp PUTS                ; ends the line
+S_IT:  zs "T "
+S_IV:  zs " V "
+S_IK:  zs " S KI "
+S_IB:  zs " BE "
+S_IE:  zs ""
+; PRN2: A = 0..99 (larger values show 99) -> two ZX digits
+PRN2:   cp 100
+        jr c,PR_OK
+        ld a,99
+PR_OK:  ld c,0
+PR_T:   cp 10
+        jr c,PR_D
+        sub 10
+        inc c
+        jr PR_T
+PR_D:   push af
+        ld a,c
+        add a,28
+        call PUTC
+        pop af
+        add a,28
+        call PUTC
+        ret
 
 NOMODEL: call CLS
         ld hl,S_NOMOD

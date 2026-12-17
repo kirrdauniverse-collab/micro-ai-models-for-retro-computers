@@ -71,7 +71,7 @@ TITLE:  call CLS
         call CLS
         ret
 S_BOX1:  zs "**************************"
-S_BOX2:  zs "*   CRICKET-81  V1.1.15  *"
+S_BOX2:  zs "*   CRICKET-81  V1.1.16  *"
 S_BOX3:  zs "*   ZX81 AI - CLAUDE-4   *"
 S_PRESS: zs "   PRESS A KEY TO CONTINUE"
 
