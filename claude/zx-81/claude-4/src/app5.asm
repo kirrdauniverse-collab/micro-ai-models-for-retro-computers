@@ -454,8 +454,13 @@ APP:    push af
         ld (FASTF),a            ; SLOW (display on) unless SHIFT-F
         ld hl,0
         ld (SESS_TOK),hl
+        ld a,(LDR_FLAG)         ; v1.1.15: the logo/version screen is only for the loader
+        or a
+        jr z,AP_NOTITLE
         call TITLE
-        push af
+        jr AP_TDONE
+AP_NOTITLE: call CLS
+AP_TDONE: push af
         ld a,40                 ; 'C': title done
         call MARK
         pop af
