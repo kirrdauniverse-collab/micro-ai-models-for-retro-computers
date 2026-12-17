@@ -395,17 +395,17 @@ GR_N:   ld a,(hl)
 GR_S:   ld hl,S_HI2
         call PUTS
         ret
-S_HI:   zs "SZIA "
-S_THINK: zs "GONDOLKODOM (KEP SOTET)"
+S_HI:   zs "HELLO "
+S_THINK: zs "THINKING..."
 S_HI2:  zs ". HELP, QUIT"
 
 ; QUIT message (state already saved in ST_SAVE)
 QUITMSG: ld hl,S_Q1
         call PUTS
         ret
-S_Q1:   zn "MENTVE. TEKERD VISSZA AZ ALAP"
+S_Q1:   zn "SAVED. REWIND THE TAPE,"
         db STR_NL
-        zn "KAZETTAT, ES BASIC-BEN:"
+        zn "THEN IN BASIC:"
         db STR_NL
         zs "SAVE {Q}RTCHAT{Q}"
 
@@ -425,11 +425,11 @@ LOADER: call ASK_MANUAL
         ld hl,S_L4
         call PUTS
         ret
-S_NOST: zs "NINCS MENTETT ADAT: UJ BEKERES"
-S_L1:  zs "KESZ: ADATOK MENTVE"
-S_L2:  zs "1. ITD: NEW, ENTER"
-S_L3:  zs "2. ITD: LOAD {Q}RTCHAT{Q}, ENTER"
-S_L4:  zs "3. ITD: RUN, ENTER"
+S_NOST: zs "NO SAVED DATA: ENTER AGAIN"
+S_L1:  zs "DONE: DATA SAVED"
+S_L2:  zs "1. TYPE: NEW, ENTER"
+S_L3:  zs "2. TYPE: LOAD {Q}RTCHAT{Q}, ENTER"
+S_L4:  zs "3. TYPE: RUN, ENTER"
 
 APP:    push af
         ld a,38                 ; 'A' stage marker (v1.1.9-diag)
@@ -562,17 +562,10 @@ MARK:   push hl
         ret
 
 ; STEP (v1.1.12-diag): MARK, then waits until a key is pressed and released (the program stops here)
-STEP:   call MARK
-STP1:   call KSCAN
-        cp K_NONE
-        jr z,STP1
-STP2:   call KSCAN
-        cp K_NONE
-        jr nz,STP2
-        ret
+STEP:   jp MARK                ; v1.1.14: stops removed, marks only
 
 NOMODEL: call CLS
         ld hl,S_NOMOD
         call PUTS
         ret
-S_NOMOD: zs "HIBA: NINCS MODELL A MEMORIABAN"
+S_NOMOD: zs "ERROR: NO MODEL IN MEMORY"

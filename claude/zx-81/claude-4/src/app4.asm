@@ -71,9 +71,9 @@ TITLE:  call CLS
         call CLS
         ret
 S_BOX1:  zs "**************************"
-S_BOX2:  zs "*   CRICKET-81  V1.1.13  *"
+S_BOX2:  zs "*   CRICKET-81  V1.1.14  *"
 S_BOX3:  zs "*   ZX81 AI - CLAUDE-4   *"
-S_PRESS: zs "   BILLENTYU A FOLYTATAHOZ"
+S_PRESS: zs "   PRESS A KEY TO CONTINUE"
 
 ; ASK_MANUAL: asks for the manual and prints it when wanted
 ASK_MANUAL:
@@ -86,16 +86,16 @@ ASK_MANUAL:
         call PUTS
         call GETKEY
         ret
-S_Q_MAN: zs "KELL HASZNALATI UTMUTATO? (Y/N)"
-S_MAN:   zn "IRJ, ENTER-REL KULDD. SHIFT+6/7"
+S_Q_MAN: zs "USER MANUAL? (Y/N)"
+S_MAN:   zn "TYPE, ENTER SENDS. SHIFT+6/7"
         db STR_NL
-        zn "GORGETES. SHIFT+1..4 HOMERSEKLET."
+        zn "SHIFT+1..4 SETS TEMPERATURE."
         db STR_NL
-        zn "SHIFT+9 GONDOLKODAS BE/KI."
+        zn "SHIFT+9 REASONING ON/OFF."
         db STR_NL
-        zn "QUIT = KILEPES, HELP = SEGITSEG."
+        zn "QUIT = EXIT, HELP = HELP."
         db STR_NL
-        zs "BILLENTYU A FOLYTATASHOZ."
+        zs "PRESS A KEY TO CONTINUE."
 
 ; YESNO: waits for Y (returns A=1) or N (returns A=0)
 YESNO:  call GETKEY
@@ -183,12 +183,12 @@ SU_SET: ld (ST_GEN),a
         call PUTS
         call ST_SAVE
         ret
-S_Q_WD:   zs "HANYADIK NAP? (1=HETFO)"
-S_Q_DATE: zs "DATUM (NAP HO, PL 21 11):"
-S_Q_HOUR: zs "IDO (OO PP), PL 14 05:"
-S_Q_NAME: zs "NEVED (MAX 8 BETU):"
-S_Q_GEN:  zs "FERFI=F, NO=N (NYOMJ EGYET):"
-S_OK:     zs "KOSZONOM, MENTETTEM."
+S_Q_WD:   zs "WEEKDAY? (1=MONDAY)"
+S_Q_DATE: zs "DATE (DAY MONTH, E.G. 21 11):"
+S_Q_HOUR: zs "TIME (HH MM, E.G. 14 05):"
+S_Q_NAME: zs "YOUR NAME (MAX 8 LETTERS):"
+S_Q_GEN:  zs "MALE=F, FEMALE=N (PRESS ONE):"
+S_OK:     zs "THANKS, SAVED."
 
 ; PARSE2: INBUF text "a b", B = length, HL = text -> A = first, E = second
 PARSE2: call PNUM
@@ -277,4 +277,4 @@ EVENT_CHECK:
         ld (ST_EVT),a
         call ST_SAVE
         ret
-S_STILL: zs "FAJ MEG A FEJED? (Y/N)"
+S_STILL: zs "STILL A PAIN? (Y/N)"
