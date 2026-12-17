@@ -154,10 +154,10 @@ STATUS: ld a,1
         ld hl,S_ON
 ST_1:   call PUTD
         ret
-S_ST1:  zs "HOMERSEKLET "
-S_ST2:  zs "  GONDOLKODAS "
-S_ON:   zs "BE "
-S_OFF:  zs "KI "
+S_ST1:  zs "TEMP "
+S_ST2:  zs "  REASON "
+S_ON:   zs "ON "
+S_OFF:  zs "OFF "
 
 ; RESTORE SETTINGS from the state (after INIT)
 APPLY:  push af
@@ -357,11 +357,11 @@ HK_NO:  xor a
 KW_QUIT: zs "QUIT"
 KW_HELP: zs "HELP"
 KW_NEW:  zs "NEW"
-S_NEWC:  zs "UJ BESZELGETES."
-S_NEED:  zs "TEMA: KAZETTA KELL. LOAD {Q}"
+S_NEWC:  zs "NEW CHAT."
+S_NEED:  zs "TOPIC: TAPE NEEDED. LOAD {Q}"
 S_LOADSFX: zs "{Q} THEN RUN"
-S_TEMA:  zs "TEMA: "
-S_YN:    zs " BETOLTES? Y/N"
+S_TEMA:  zs "TOPIC: "
+S_YN:    zs " LOAD? Y/N"
 S_NEED2: zs "LOAD {Q}"
 
 ; REMEMBER: A = event type; stores it with today's key and weekday, saves
@@ -375,7 +375,7 @@ REMEMBER:
         ld hl,S_REM
         call PUTS
         ret
-S_REM:  zs "EMLEKEZEM."
+S_REM:  zs "REMEMBERED."
 
 ; GREETING after setup or restore
 GREET:  push af
@@ -424,12 +424,13 @@ LOADER: call ASK_MANUAL
         call PUTS
         ld hl,S_L4
         call PUTS
+        call GETKEY             ; v1.1.18: waits for a key, the message stays on the screen
         ret
 S_NOST: zs "NO SAVED DATA: ENTER AGAIN"
 S_L1:  zs "DONE: DATA SAVED"
 S_L2:  zs "1. TYPE: LOAD {Q}RTCHAT{Q}, ENTER"
 S_L3:  zs "2. TYPE: RUN, ENTER"
-S_L4:  zs ""
+S_L4:  zs "PRESS A KEY"
 
 APP:    push af
         ld a,38                 ; 'A' stage marker (v1.1.9-diag)
@@ -475,7 +476,9 @@ AP_TDONE: push af
         ld a,(RESTORED)
         or a
         jr z,AP_NEW
-        call SETUP_DATE         ; new date and hour every session
+        ld a,(ST_HOUR)          ; v1.1.18: no prompts here, the saved date and hour are used
+        ld e,0
+        call SET_CLOCK
         call ST_SAVE
         call INIT
         call APPLY
