@@ -60,3 +60,12 @@ i am hungry|A SNACK MIGHT HELP. WHAT DO YOU LIKE TO EAT?
 i am tired of this|LET US TRY A DIFFERENT TOPIC.
 are you sure|NOT ALWAYS. I AM A VERY SMALL MODEL.
 are you smart|I AM SMALL, BUT I TRY MY BEST.
+can you help me|YES. ASK ME A SHORT QUESTION.
+who made you|I WAS BUILT AS A TINY AI CHAT FOR THE ZX81.
+are you a human|NO. I AM A SMALL PROGRAM ON A ZX81.
+how do i quit|TYPE QUIT TO LEAVE THE CHAT.
+how do i start a new chat|TYPE NEW TO START A NEW CHAT.
+what is the capital of germany|THE CAPITAL OF GERMANY IS BERLIN.
+what is memory|MEMORY STORES DATA FOR A COMPUTER.
+what is 10 plus 10|10 PLUS 10 IS 20.
+what is 3 times 3|3 TIMES 3 IS 9.
