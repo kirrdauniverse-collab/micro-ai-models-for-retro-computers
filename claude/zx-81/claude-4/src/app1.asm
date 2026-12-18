@@ -102,9 +102,6 @@ GETKEY: call KSCAN
         cp K_NONE
         jr nz,GETKEY
 GK_W:   call CLK_SYNC           ; the clock runs while waiting for a key
-        ld a,(HDR_ON)
-        or a
-        call nz,HDR_DRAW
         call KSCAN
         cp K_NONE
         jr z,GK_W

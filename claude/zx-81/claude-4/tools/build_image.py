@@ -27,7 +27,7 @@ def zxify(src):
         return 'db ' + ','.join(str(c) for c in codes)
     return re.sub(r'\b(zn|zs)\s+"([^"]*)"', rep, src)
 
-def assemble(model_path, lut_path, topic_id, base_dir=RT):
+def assemble(model_path, lut_path, topic_id, base_dir=RT, faq_file='knowledge/faq.txt'):
     text = '\n'.join(zxify(open(_os.path.join(base_dir, f)).read()) for f in SRC)
     a = Asm()
     a.assemble(text, 'app')
@@ -46,7 +46,7 @@ def assemble(model_path, lut_path, topic_id, base_dir=RT):
     for k in range(256):
         mem[0x6E00 + k] = min(255, lut[k] >> 4)
     # FAQ table (v1.1.20): key|answer lines -> $6F00: key $FF answer $FF ... $FE (end)
-    faq = open(_os.path.join(base_dir, 'knowledge', 'faq.txt')).read().splitlines()
+    faq = open(_os.path.join(base_dir, faq_file)).read().splitlines()
     fa = 0x6F00
     for line in faq:
         if '|' not in line: continue

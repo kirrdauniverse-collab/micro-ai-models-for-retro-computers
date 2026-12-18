@@ -199,6 +199,32 @@ KWTAB:  dw KW_HEAD
         db 1,3
         dw KW_NUMBER
         db 1,4
+        dw KWT5
+        db 1,5
+        dw KWT6
+        db 1,6
+        dw KWT7
+        db 1,7
+        dw KWT8
+        db 1,8
+        dw KWT9
+        db 1,9
+        dw KWT10
+        db 1,10
+        dw KWT11
+        db 1,11
+        dw KWT12
+        db 1,12
+        dw KWT13
+        db 1,13
+        dw KWT14
+        db 1,14
+        dw KWT15
+        db 1,15
+        dw KWT16
+        db 1,16
+        dw KWT17
+        db 1,17
         dw 0
 KW_HEAD: zs "HEAD"
 KW_PAIN: zs "PAIN"
@@ -211,12 +237,38 @@ KW_DOG:  zs "DOG"
 KW_CAT:  zs "CAT"
 KW_JOKE: zs "JOKE"
 KW_NUMBER: zs "NUMBER"
+KWT5: zs "STAR"
+KWT6: zs "HISTORY"
+KWT7: zs "PHYSIC"
+KWT8: zs "CHEMI"
+KWT9: zs "SICK"
+KWT10: zs "HOBBY"
+KWT11: zs "CODE"
+KWT12: zs "TRAVEL"
+KWT13: zs "STORY"
+KWT14: zs "DATE"
+KWT15: zs "FUN"
+KWT16: zs "RETRO"
+KWT17: zs "GAME"
 ; topic names (LOAD names on tape), index = topic id
-TOPNAME: dw 0, TN1, TN2, TN3, TN4
+TOPNAME: dw 0, TN1, TN2, TN3, TN4, TN5, TN6, TN7, TN8, TN9, TN10, TN11, TN12, TN13, TN14, TN15, TN16, TN17
 TN1: zs "WEATHER"
 TN2: zs "ANIMALS"
 TN3: zs "JOKES"
 TN4: zs "NUMBERS"
+TN5: zs "ASTRO"
+TN6: zs "HISTORY"
+TN7: zs "PHYSICS"
+TN8: zs "CHEMIST"
+TN9: zs "ILLNESS"
+TN10: zs "HOBBY"
+TN11: zs "CODING"
+TN12: zs "TRAVEL"
+TN13: zs "STORY"
+TN14: zs "LOVE"
+TN15: zs "FUN"
+TN16: zs "RETRO"
+TN17: zs "GAMES"
 
 ; HANDLE: A = 0 run the model, 1 quit, 2 handled (skip model)
 HANDLE: ld hl,KW_QUIT
@@ -423,9 +475,6 @@ AP_TDONE: push af
         jp nz,LOADER
         ld a,(TOPIC_ID)
         ld (TOPIC),a
-        ld a,(PRE_FLAG)         ; test build (v1.1.10-diag): predefined data, no prompts
-        or a
-        jp nz,PRESET
         ld a,(RESTORED)
         or a
         jr z,AP_NEW
@@ -485,31 +534,6 @@ AP_QUIT: call CH_CLOSE
         ret
 S_PROMPT: zs "> "
 
-; PRESET (v1.1.10-diag test): USER, 1981-01-01, male, 12:00; then the normal engine start
-PRESET: ld hl,S_PRE_NAME
-        ld de,ST_NAME
-        ld bc,8
-        ldir
-        ld a,1
-        ld (ST_GEN),a
-        ld (ST_WD),a
-        ld (ST_DAY),a
-        ld (ST_MON),a
-        ld a,1
-        ld (ST_GRD),a
-        ld (ST_TSH),a
-        xor a
-        ld (ST_EVT),a
-        call ST_SAVE
-        ld a,12
-        ld e,0
-        call SET_CLOCK
-        call INIT
-        call APPLY
-        call GREET
-        call EVENT_CHECK
-        jp AP_GO
-S_PRE_NAME: db 58,56,42,55,0,0,0,0      ; USER (ZX codes, 0-padded)
 
 ; FAQ (v1.1.20): knowledge table at $6F00 (built from knowledge/faq.txt):
 ; key $FF answer $FF ... $FE. A known question gets its answer, no generation.
