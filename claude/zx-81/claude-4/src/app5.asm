@@ -535,9 +535,47 @@ AP_QUIT: call CH_CLOSE
 S_PROMPT: zs "> "
 
 
-; FAQ (v1.1.20): knowledge table at $6F00 (built from knowledge/faq.txt):
-; key $FF answer $FF ... $FE. A known question gets its answer, no generation.
-FAQ_T   equ $6F00
+; FAQ (v1.2.0): 6-bit packed knowledge table. $6F00..$6F3F: 6-bit code -> ZX code;
+; $6F40.. bit stream: key codes, 63, answer codes, 62; 61 = end. Decoded on the fly.
+FAQ_MAP equ $6F00
+FQ_BS   equ $6F40
+FQ_P    equ $61DB               ; 2 bytes: bit position in the stream
+; FQ_NX: A = next 6-bit code from the stream (keeps BC, DE, HL except A)
+FQ_NX:  push bc
+        push de
+        ld hl,(FQ_P)
+        push hl
+        ld bc,6
+        add hl,bc
+        ld (FQ_P),hl
+        pop hl
+        ld a,l
+        and 7
+        ld c,a                  ; bit offset inside the byte
+        srl h
+        rr l
+        srl h
+        rr l
+        srl h
+        rr l                    ; HL = byte index
+        ld de,FQ_BS
+        add hl,de
+        ld a,(hl)
+        inc hl
+        ld l,(hl)
+        ld h,a                  ; HL = two bytes
+        ld a,c
+        or a
+        jr z,FQ_D
+FQ_S:   add hl,hl
+        dec c
+        jr nz,FQ_S
+FQ_D:   ld a,h
+        srl a
+        srl a                   ; the 6 bits at the top
+        pop de
+        pop bc
+        ret
 ; FAQ_TRY: INBUF = the typed line -> A = 1 if an answer was printed, else 0
 FAQ_TRY: ld a,(INBUF)
         ld b,a
@@ -556,45 +594,51 @@ FT_S:   dec b
         jr nz,FT_GO
         xor a
         ret
-FT_GO:  ld hl,FAQ_T
-FQ_E:   ld a,(hl)
-        cp $FE
+FT_GO:  ld hl,0
+        ld (FQ_P),hl
+FQ_E:   call FQ_NX
+        cp 61
         jr z,FQ_NO
-        push hl                 ; entry start
+        ld c,b                  ; C = typed characters left
         ld de,INBUF+1
-        ld c,b                  ; C = typed characters left (without the end punctuation)
-FQ_K:   ld a,(hl)
-        cp $FF
+        jr FQ_K
+FQ_L:   call FQ_NX
+FQ_K:   cp 63
         jr z,FQ_KEND
+        ld l,a
+        ld h,$6F
+        ld a,(hl)               ; A = ZX code of the key character
+        ld h,a
         ld a,c
         or a
-        jr z,FQ_MISS
+        jr z,FQ_MISS            ; typed text is shorter
         ld a,(de)
-        cp (hl)
+        cp h
         jr nz,FQ_MISS
-        inc hl
         inc de
         dec c
-        jr FQ_K
+        jr FQ_L
 FQ_KEND: ld a,c
         or a
         jr nz,FQ_MISS
-        pop de                  ; discard the entry start
-        inc hl                  ; HL = answer
         ld a,118                ; newline after the typed line
         call PUTC
-        call PUTS
+FQ_ANS: call FQ_NX
+        cp 62
+        jr z,FQ_OK
+        ld l,a
+        ld h,$6F
+        ld a,(hl)
+        call PUTC
+        jr FQ_ANS
+FQ_OK:  ld a,118                ; newline after the answer
+        call PUTC
         ld a,1
         ret
-FQ_MISS: pop hl                 ; next entry: skip the key and the answer
-        call FQ_SKZ
-        call FQ_SKZ
+FQ_MISS: call FQ_NX             ; skip the rest of this entry (up to its answer end)
+        cp 62
+        jr nz,FQ_MISS
         jr FQ_E
-FQ_SKZ: ld a,(hl)
-        inc hl
-        cp $FF
-        jr nz,FQ_SKZ
-        ret
 FQ_NO:  xor a
         ret
 

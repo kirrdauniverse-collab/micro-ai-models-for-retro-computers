@@ -45,18 +45,28 @@ def assemble(model_path, lut_path, topic_id, base_dir=RT, faq_file='knowledge/fa
     assert len(lut) == 256
     for k in range(256):
         mem[0x6E00 + k] = min(255, lut[k] >> 4)
-    # FAQ table (v1.1.20): key|answer lines -> $6F00: key $FF answer $FF ... $FE (end)
+    # FAQ table (v1.2.0): 6-bit packed. $6F00..$6F3F = 6-bit code -> ZX code map,
+    # $6F40.. = bit stream (MSB first): key codes, 63, answer codes, 62; 61 = end of table.
     faq = open(_os.path.join(base_dir, faq_file)).read().splitlines()
-    fa = 0x6F00
+    ALPHA = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789,.?-:'
+    for i, ch in enumerate(ALPHA):
+        mem[0x6F00 + i] = zx_code_for_char(ch)
+    idx = {ch: i for i, ch in enumerate(ALPHA)}
+    bits = []
+    def emit(v):
+        for k in range(5, -1, -1): bits.append((v >> k) & 1)
     for line in faq:
         if '|' not in line: continue
         k, v = line.split('|', 1)
-        for ch in k.lower() + '\xff':
-            mem[fa] = 255 if ch == '\xff' else zx_code_for_char(ch); fa += 1
-        for ch in v.upper() + '\xff':
-            mem[fa] = 255 if ch == '\xff' else zx_code_for_char(ch); fa += 1
-    mem[fa] = 0xFE
-    assert fa < 0x7B00, 'FAQ table too big'
+        for ch in k.upper(): emit(idx[ch])
+        emit(63)
+        for ch in v.upper(): emit(idx[ch])
+        emit(62)
+    emit(61)
+    while len(bits) % 8: bits.append(0)
+    data = bytes(int(''.join(map(str, bits[i:i+8])), 2) for i in range(0, len(bits), 8))
+    assert 0x6F40 + len(data) <= 0x7B00, 'FAQ table too big: %d bytes' % len(data)
+    for i, v in enumerate(data): mem[0x6F40 + i] = v
     blob = open(model_path, 'rb').read()
     assert blob[:4] == b'RTLM' and len(blob) == 2666
     for i, v in enumerate(blob):
