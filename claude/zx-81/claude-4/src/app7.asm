@@ -390,41 +390,7 @@ CP1:    ld a,(hl)
 
 ; CH_OPEN: before each prompt: writes the header row with the time and
 ; BE/KI/V placeholders, then starts a new log row for the input
-CH_OPEN:
-        ret                     ; BISECT (v1.1.13-diag): no chat header row, HDR_ON stays 0
-        ld a,1
-        ld (HDR_ON),a
-        ld hl,0
-        ld (GFR),hl
-        xor a
-        ld (NOUT),a
-        ld a,(LOGHEAD)
-        ld (HDR_ROW),a
-        ld hl,(CLK_MIN)
-        call HM_SPLIT
-        ld (HDR_H),a
-        ld a,e
-        ld (HDR_M),a
-        call HB_BEGIN
-        ld a,(HDR_H)
-        call HB_2
-        ld a,14
-        call HB_CH
-        ld a,(HDR_M)
-        call HB_2
-        ld hl,H_OPEN
-        call HB_S
-        call HB_PAD
-        push af
-        ld a,29                 ; '1': CH_OPEN header built
-        call STEP
-        pop af
-        call CH_PUT
-        push af
-        ld a,30                 ; '2': CH_OPEN header copied to the log
-        call STEP
-        pop af
-        jp NEWLINE
+CH_OPEN: ret                     ; header disabled (v1.1.13): the reset comes from the header path
 
 ; CH_CLOSE: after each turn: rewrites the header row with the real numbers
 ; BE = characters typed, KI = characters generated, V = reply time (estimate)

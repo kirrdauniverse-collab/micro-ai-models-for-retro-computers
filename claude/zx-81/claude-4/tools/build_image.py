@@ -45,6 +45,18 @@ def assemble(model_path, lut_path, topic_id, base_dir=RT):
     assert len(lut) == 256
     for k in range(256):
         mem[0x6E00 + k] = min(255, lut[k] >> 4)
+    # FAQ table (v1.1.20): key|answer lines -> $6F00: key $FF answer $FF ... $FE (end)
+    faq = open(_os.path.join(base_dir, 'knowledge', 'faq.txt')).read().splitlines()
+    fa = 0x6F00
+    for line in faq:
+        if '|' not in line: continue
+        k, v = line.split('|', 1)
+        for ch in k.lower() + '\xff':
+            mem[fa] = 255 if ch == '\xff' else zx_code_for_char(ch); fa += 1
+        for ch in v.upper() + '\xff':
+            mem[fa] = 255 if ch == '\xff' else zx_code_for_char(ch); fa += 1
+    mem[fa] = 0xFE
+    assert fa < 0x7B00, 'FAQ table too big'
     blob = open(model_path, 'rb').read()
     assert blob[:4] == b'RTLM' and len(blob) == 2666
     for i, v in enumerate(blob):

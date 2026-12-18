@@ -29,7 +29,6 @@ BOOT:   ld (ROMSP),sp
         ld sp,STKTOP
         ld iy,$4000
         set 6,(iy+$3b)          ; SLOW mode: display stays on
-        call CK_FILL            ; diagnostic canary (v1.1.5-diag)
         call APP
         ld sp,(ROMSP)
         ld bc,0

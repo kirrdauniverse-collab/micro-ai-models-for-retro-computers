@@ -4,50 +4,8 @@ PRE_FLAG equ $61DB              ; 1 = predefined data (set by the builder for th
 MT_P    equ $6194
 MT_I    equ $6196
 
-; ---- DIAGNOSTIC (v1.1.5-diag): canary $A5 in $7E40-$7EC3 (below the stack
-; that is in use). CK_CHECK runs at each READ_LINE; on damage it prints "CK"
-; plus the READ_LINE number (mod 10), then refills the canary.
-CK_N    equ $61D8
-CK_FILL: ld hl,$7E40
-        ld b,132
-CKF_L:  ld (hl),$A5
-        inc hl
-        djnz CKF_L
-        ret
-CK_CHECK:
-        ld hl,CK_N
-        inc (hl)
-        ld hl,$7E40
-        ld b,132
-CKC_L:  ld a,(hl)
-        cp $A5
-        jr nz,CKC_BAD
-        inc hl
-        djnz CKC_L
-        ret
-CKC_BAD:
-        ld a,40                 ; C
-        call PUTC
-        ld a,48                 ; K
-        call PUTC
-        ld a,(CK_N)
-        ld b,a
-CKM:    cp 10
-        jr c,CKD
-        sub 10
-        jr CKM
-CKD:    add a,28
-        call PUTC
-        call CK_FILL
-        ret
-
 ; READ_LINE: fills INBUF (count + ZX codes), echoes via PUTC, ends on ENTER
 READ_LINE:
-        call CK_CHECK
-        push af
-        ld a,32                 ; '4': READ_LINE started (before the first key wait)
-        call STEP
-        pop af
         xor a
         ld (INBUF),a
 RL:     call GETKEY
@@ -424,13 +382,12 @@ LOADER: call ASK_MANUAL
         call PUTS
         ld hl,S_L4
         call PUTS
-        call GETKEY             ; v1.1.18: waits for a key, the message stays on the screen
         ret
 S_NOST: zs "NO SAVED DATA: ENTER AGAIN"
 S_L1:  zs "DONE: DATA SAVED"
-S_L2:  zs "1. TYPE: LOAD {Q}RTCHAT{Q}, ENTER"
-S_L3:  zs "2. TYPE: RUN, ENTER"
-S_L4:  zs "PRESS A KEY"
+S_L2:  zs "1. START THE TAPE (PLAY)"
+S_L3:  zs "2. TYPE: LOAD {Q}RTCHAT{Q}, ENTER"
+S_L4:  zs "3. THEN TYPE: RUN, ENTER"
 
 APP:    push af
         ld a,38                 ; 'A' stage marker (v1.1.9-diag)
@@ -444,10 +401,6 @@ APP:    push af
         ld a,(hl)
         cp 'T'
         jp nz,NOMODEL
-        push af
-        ld a,39                 ; 'B': before ST_LOAD
-        call MARK
-        pop af
         call ST_LOAD           ; read the saved state before the screen is cleared
         ld (RESTORED),a
         xor a
@@ -502,28 +455,25 @@ AP_GO:  push af
         call STEP
         pop af
         call CH_OPEN            ; inverse header row with the time
-        push af
-        ld a,31                 ; '3': before the prompt
-        call STEP
-        pop af
         ld hl,S_PROMPT
         call PUTS2
         call READ_LINE
-        push af
-        ld a,47                 ; 'J': input read, before HANDLE
-        call MARK
-        pop af
         call HANDLE
         cp 1
         jr z,AP_QUIT
         cp 2
         jr z,AP_GO2
         ; v1.1.17: THINKING... no longer printed in the chat (it takes a line)
-        push af
-        ld a,48                 ; 'K': before GEN (reply)
-        call MARK
-        pop af
-        ld hl,0                 ; v1.1.16: reply frames counter for the info line
+        call FAQ_TRY            ; v1.1.20: a known question gets its answer
+        or a
+        jr z,AP_NOFAQ
+        xor a
+        ld (NOUT),a
+        ld hl,0
+        ld (GFR),hl
+        call INFO
+        jr AP_GO2
+AP_NOFAQ: ld hl,0                 ; v1.1.16: reply frames counter for the info line
         ld (GFR),hl
         call GEN
         call INFO
@@ -557,13 +507,72 @@ PRESET: ld hl,S_PRE_NAME
         call INIT
         call APPLY
         call GREET
-        push af
-        ld a,33                 ; '5': before EVENT_CHECK
-        call STEP
-        pop af
         call EVENT_CHECK
         jp AP_GO
 S_PRE_NAME: db 58,56,42,55,0,0,0,0      ; USER (ZX codes, 0-padded)
+
+; FAQ (v1.1.20): knowledge table at $6F00 (built from knowledge/faq.txt):
+; key $FF answer $FF ... $FE. A known question gets its answer, no generation.
+FAQ_T   equ $6F00
+; FAQ_TRY: INBUF = the typed line -> A = 1 if an answer was printed, else 0
+FAQ_TRY: ld a,(INBUF)
+        ld b,a
+        or a
+        ret z
+        ld hl,INBUF
+        ld e,b
+        ld d,0
+        add hl,de               ; HL = last typed character
+        ld a,(hl)
+        cp 15                   ; '?' is ignored at the end
+        jr z,FT_S
+        cp 27                   ; '.' is ignored at the end
+        jr nz,FT_GO
+FT_S:   dec b
+        jr nz,FT_GO
+        xor a
+        ret
+FT_GO:  ld hl,FAQ_T
+FQ_E:   ld a,(hl)
+        cp $FE
+        jr z,FQ_NO
+        push hl                 ; entry start
+        ld de,INBUF+1
+        ld c,b                  ; C = typed characters left (without the end punctuation)
+FQ_K:   ld a,(hl)
+        cp $FF
+        jr z,FQ_KEND
+        ld a,c
+        or a
+        jr z,FQ_MISS
+        ld a,(de)
+        cp (hl)
+        jr nz,FQ_MISS
+        inc hl
+        inc de
+        dec c
+        jr FQ_K
+FQ_KEND: ld a,c
+        or a
+        jr nz,FQ_MISS
+        pop de                  ; discard the entry start
+        inc hl                  ; HL = answer
+        ld a,118                ; newline after the typed line
+        call PUTC
+        call PUTS
+        ld a,1
+        ret
+FQ_MISS: pop hl                 ; next entry: skip the key and the answer
+        call FQ_SKZ
+        call FQ_SKZ
+        jr FQ_E
+FQ_SKZ: ld a,(hl)
+        inc hl
+        cp $FF
+        jr nz,FQ_SKZ
+        ret
+FQ_NO:  xor a
+        ret
 
 ; MARK (v1.1.9-diag): A = ZX code written to D-file row 1, col 31; keeps all other registers
 MARK:   push hl
