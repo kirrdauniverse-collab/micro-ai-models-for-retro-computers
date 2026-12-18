@@ -13,13 +13,14 @@ ST_EWD  equ ST+19              ; weekday of the event
 ST_TOP  equ ST+20              ; loaded topic id (0 = base)
 ST_TSH  equ ST+21              ; temperature shift 1..4
 ST_GRD  equ ST+22              ; reasoning on = 1
-ST_SUM  equ ST+23
-ST_LEN  equ 24
+ST_MIN  equ ST+23              ; v1.1.19: minute of the clock at setup
+ST_SUM  equ ST+24
+ST_LEN  equ 25
 SS_B0   equ $6190              ; pack temporaries
 SS_B1   equ $6191
 SS_B2   equ $6192
 
-; ST_CALC: A = sum of ST[0..22]
+; ST_CALC: A = sum of ST[0..23]
 ST_CALC: ld hl,ST
         ld b,ST_LEN-1
         xor a

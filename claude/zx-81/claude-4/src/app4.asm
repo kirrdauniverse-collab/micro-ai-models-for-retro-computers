@@ -71,7 +71,7 @@ TITLE:  call CLS
         call CLS
         ret
 S_BOX1:  zs "**************************"
-S_BOX2:  zs "*   CRICKET-81  V1.1.18  *"
+S_BOX2:  zs "*   CRICKET-81  V1.1.19  *"
 S_BOX3:  zs "*   ZX81 AI - CLAUDE-4   *"
 S_PRESS: zs "   PRESS A KEY TO CONTINUE"
 
@@ -140,6 +140,10 @@ SETUP_DATE: ld hl,S_Q_WD
         ld b,a
         call PARSE2             ; A = hour, E = minute
         ld (ST_HOUR),a          ; v1.1.18: the hour is kept in the state
+        push af
+        ld a,e
+        ld (ST_MIN),a           ; v1.1.19: and the minute
+        pop af
         call SET_CLOCK
         ret
 

@@ -476,8 +476,9 @@ AP_TDONE: push af
         ld a,(RESTORED)
         or a
         jr z,AP_NEW
-        ld a,(ST_HOUR)          ; v1.1.18: no prompts here, the saved date and hour are used
-        ld e,0
+        ld a,(ST_MIN)           ; v1.1.19: no prompts here, the saved clock is used
+        ld e,a
+        ld a,(ST_HOUR)
         call SET_CLOCK
         call ST_SAVE
         call INIT
