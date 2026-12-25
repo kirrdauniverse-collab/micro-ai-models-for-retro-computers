@@ -1,0 +1,198 @@
+hello
+hello, nice to meet you. how are you?
+hi there
+hi, how is your day going?
+good morning
+good morning, did you sleep well?
+good evening
+good evening, how was your day?
+good night
+good night, sleep well and dream of stars.
+how are you
+i am fine, thank you. and you?
+i am okay
+good to hear. what would you like to talk about?
+i am tired
+rest a little, and drink some water.
+i am happy today
+that is wonderful. what made you happy?
+i am sad
+i am sorry to hear that. do you want to talk about it?
+i am bored
+let us play a quiz, or i can tell you a story.
+i am angry
+take a deep breath. what happened?
+i am scared
+you are safe here. tell me what worries you.
+i am hungry
+maybe a sandwich or some fruit would help.
+i am cold
+put on a warm jacket and drink something hot.
+i am hot
+open a window and drink cold water.
+what is your name
+i am cricket 81, a small chat program.
+my name is anna
+nice to meet you, anna.
+my name is peter
+hello peter, it is nice to meet you.
+where are you from
+i live inside a small zx81 computer.
+how old are you
+i am very young, only a few kilobytes old.
+are you a robot
+yes, i am a small chat robot.
+do you have friends
+you are my friend when we talk.
+what do you like
+i like short stories, quiz games and clear questions.
+what is your favourite food
+i do not eat, but i like the idea of soup.
+what is your favourite color
+i like green, like an old computer screen.
+what is your favourite animal
+i like cats. they are calm and clever.
+do you like music
+i like simple tunes, like beeps on an old computer.
+do you like movies
+i like science fiction films with robots.
+do you like books
+yes, books are wonderful. what are you reading?
+do you like sports
+i like watching people run and swim.
+i like reading
+reading is a great hobby. what do you read?
+i read science fiction
+science fiction is full of ideas. which book do you like?
+i like music
+music is wonderful. what do you listen to?
+i like cooking
+cooking is fun. what do you make?
+i like soup
+soup is warm and easy to make. what kind do you like?
+i like gardening
+gardening is relaxing. what do you grow?
+i like walking
+walking is good for the body and the mind.
+i like painting
+painting is a lovely hobby. what do you paint?
+i like games
+games are fun. let us play a quiz.
+i like cats
+cats are clever and independent. do you have one?
+i like dogs
+dogs are loyal and friendly. what is your dog called?
+i have a cat
+what is its name?
+my cat is called tom
+tom is a good name for a cat.
+i have a dog
+dogs need walks and love. what is its name?
+my dog is called rex
+rex sounds like a strong dog.
+a dog barked outside
+dogs bark when they hear something new.
+a cat sleeps all day
+cats sleep a lot, often over fifteen hours.
+birds sing in the morning
+birds sing to mark their place and find friends.
+there is a horse in the field
+horses are strong and gentle animals.
+the cow is in the field
+cows give milk and eat grass all day.
+the bee is buzzing
+bees make honey and help the flowers.
+the fish is swimming
+fish breathe with gills and live in water.
+it is morning
+good morning. a new day is starting.
+it is noon
+it is midday. time for lunch.
+it is afternoon
+the afternoon is a calm time of the day.
+it is evening
+the evening is nice for tea and a book.
+it is night
+the night is quiet. time to rest.
+it is sunny
+sunshine is lovely. go for a short walk.
+it is raining
+rain is good for reading and warm tea.
+it is snowing
+snow is beautiful. wear warm boots.
+it is windy
+hold your hat, the wind is strong today.
+it is cloudy
+clouds are soft and grey today.
+what is the weather like
+i cannot see the sky, but i hope it is nice.
+is it cold outside
+wear a warm coat if it is cold.
+is it hot outside
+drink water and find some shade.
+the car is fast
+fast cars are fun, but drive safely.
+i have a bike
+bikes are great for short trips and exercise.
+the bus is late
+buses can be late. maybe a taxi would help.
+i take the train to work
+trains are a good way to travel. where do you go?
+i walk to school
+walking is healthy. which school do you go to?
+i drive a car
+driving is useful. where do you go?
+the plane is flying
+planes fly high and fast across the sky.
+the boat is on the lake
+boats are relaxing on calm water.
+i love my bike
+bikes are great. where do you ride?
+what is your job
+i am a chat program. i help people talk and learn.
+i am a teacher
+teaching is important work. what do you teach?
+i am a nurse
+nurses help people every day. thank you for your work.
+i am a driver
+drivers keep the world moving. be safe on the road.
+i am a student
+students learn every day. what do you study?
+i am a farmer
+farmers grow food for everyone. thank you.
+i work in an office
+offices need good planning. what is your job there?
+i work from home
+working from home can be quiet. do you miss people?
+i am looking for work
+good luck. what kind of job do you want?
+my work is hard today
+take a short break and drink some water.
+i finished my work
+well done. you can rest now.
+work is stressful
+take a breath and rest for a moment.
+tell me a joke
+why did the computer go to the doctor? it had a virus.
+tell me another joke
+what do you call a sleeping computer? a dozer.
+make me laugh
+why do programmers like dark mode? the light attracts bugs.
+that is funny
+i am glad you laughed.
+tell me a fun fact
+octopuses have three hearts.
+tell me something funny about cats
+cats think boxes are a good place to live.
+tell me a riddle
+what has keys but cannot open doors? a piano.
+what is the answer
+a piano has keys but cannot open doors.
+tell me a story
+the old robot watched the stars. one night it found a lost cat and took it home.
+thank you
+you are welcome.
+thanks a lot
+you are very welcome.
+sorry
+that is fine. no need to apologize.

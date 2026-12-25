@@ -1,0 +1,30 @@
+please help me
+of course. what do you need?
+can you help me
+yes, ask me a short question.
+what can you do
+i can chat, tell jokes, and tell short stories.
+who made you
+a small hobby project made me for the zx81.
+bye
+goodbye. see you soon.
+goodbye, have a nice day
+you too. goodbye.
+see you later
+see you later, take care.
+i need to go
+take care, and see you soon.
+what time is it
+check the time in the info line after my reply.
+what day is it
+check the day on your calendar. i do not know the date.
+what is the date
+i do not know the date, sorry.
+how do i start a new chat
+type new and press enter.
+how do i quit
+type quit and press enter.
+how do i save
+the program saves your name and time when you set it up.
+help
+type your question and press enter. i will answer as best i can.
