@@ -535,10 +535,10 @@ AP_QUIT: call CH_CLOSE
 S_PROMPT: zs "> "
 
 
-; FAQ (v1.2.0): 6-bit packed knowledge table. $6F00..$6F3F: 6-bit code -> ZX code;
-; $6F40.. bit stream: key codes, 63, answer codes, 62; 61 = end. Decoded on the fly.
-FAQ_MAP equ $6F00
-FQ_BS   equ $6F40
+; FAQ (v1.2.3): 6-bit packed knowledge table. $6600..$663F: 6-bit code -> ZX code;
+; $6640.. bit stream: key codes, 63, answer codes, 62; 61 = end. Decoded on the fly.
+FAQ_MAP equ $6600
+FQ_BS   equ $6640
 FQ_P    equ $61DB               ; 2 bytes: bit position in the stream
 ; FQ_NX: A = next 6-bit code from the stream (keeps BC, DE, HL except A)
 FQ_NX:  push bc
@@ -606,7 +606,7 @@ FQ_L:   call FQ_NX
 FQ_K:   cp 63
         jr z,FQ_KEND
         ld l,a
-        ld h,$6F
+        ld h,$66
         ld a,(hl)               ; A = ZX code of the key character
         ld h,a
         ld a,c
@@ -635,7 +635,7 @@ FQ_ANS: call FQ_NX
         cp 57
         jr z,FQ_TM              ; $ = HH:MM
         ld l,a
-        ld h,$6F
+        ld h,$66
         ld a,(hl)
         call PUTC
         jr FQ_ANS

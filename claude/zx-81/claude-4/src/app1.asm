@@ -6,8 +6,8 @@
         jp FWD                  ; +9
 
 DFILE   equ $7B00               ; D_FILE (sysvar $400C points here)
-LOG     equ $6200               ; 64 rows x 32 cells chat log ring
-LOGN    equ 64
+LOG     equ $6200               ; 32 rows x 32 cells chat log ring (LOGN)
+LOGN    equ 32                 ; v1.2.3: 32 rows (was 64) frees $6600-$69FF for the knowledge table
 LOGHEAD equ $6180               ; current log row (0..63)
 COL     equ $6181              ; column in current row (0..32)
 VOFF    equ $6182              ; scroll-back offset in rows (0 = live)
