@@ -52,6 +52,7 @@ def assemble(model_path, lut_path, topic_id, base_dir=RT, faq_file='knowledge/fa
     for i, ch in enumerate(ALPHA):
         mem[0x6F00 + i] = zx_code_for_char(ch)
     idx = {ch: i for i, ch in enumerate(ALPHA)}
+    MARK = {'#': 60, '@': 59, '%': 58, '$': 57}   # answer markers, expanded on the ZX81
     bits = []
     def emit(v):
         for k in range(5, -1, -1): bits.append((v >> k) & 1)
@@ -60,7 +61,7 @@ def assemble(model_path, lut_path, topic_id, base_dir=RT, faq_file='knowledge/fa
         k, v = line.split('|', 1)
         for ch in k.upper(): emit(idx[ch])
         emit(63)
-        for ch in v.upper(): emit(idx[ch])
+        for ch in v.upper(): emit(MARK.get(ch, None) if ch in MARK else idx[ch])
         emit(62)
     emit(61)
     while len(bits) % 8: bits.append(0)

@@ -598,7 +598,7 @@ FT_GO:  ld hl,0
         ld (FQ_P),hl
 FQ_E:   call FQ_NX
         cp 61
-        jr z,FQ_NO
+        jp z,FQ_NO
         ld c,b                  ; C = typed characters left
         ld de,INBUF+1
         jr FQ_K
@@ -626,10 +626,38 @@ FQ_KEND: ld a,c
 FQ_ANS: call FQ_NX
         cp 62
         jr z,FQ_OK
+        cp 60
+        jr z,FQ_WD              ; # = weekday name
+        cp 59
+        jr z,FQ_DY              ; @ = day of the month
+        cp 58
+        jr z,FQ_MO              ; % = month number
+        cp 57
+        jr z,FQ_TM              ; $ = HH:MM
         ld l,a
         ld h,$6F
         ld a,(hl)
         call PUTC
+        jr FQ_ANS
+FQ_WD:  ld a,(ST_WD)
+        call WD_NAME
+        call PUTS2
+        jr FQ_ANS
+FQ_DY:  ld a,(ST_DAY)
+        call PRN2
+        jr FQ_ANS
+FQ_MO:  ld a,(ST_MON)
+        call PRN2
+        jr FQ_ANS
+FQ_TM:  ld hl,(CLK_MIN)
+        call HM_SPLIT           ; A = hour, E = minute
+        push de
+        call PRN2
+        ld a,14                 ; ':'
+        call PUTC
+        pop de
+        ld a,e
+        call PRN2
         jr FQ_ANS
 FQ_OK:  ld a,118                ; newline after the answer
         call PUTC
@@ -638,7 +666,7 @@ FQ_OK:  ld a,118                ; newline after the answer
 FQ_MISS: call FQ_NX             ; skip the rest of this entry (up to its answer end)
         cp 62
         jr nz,FQ_MISS
-        jr FQ_E
+        jp FQ_E
 FQ_NO:  xor a
         ret
 

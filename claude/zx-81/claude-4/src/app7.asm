@@ -255,13 +255,13 @@ WD_NAME:
 WDB:    ld hl,H_QM
         ret
 WD_TAB: dw WD1,WD2,WD3,WD4,WD5,WD6,WD7
-WD1:    zs "HETFO"
-WD2:    zs "KEDD"
-WD3:    zs "SZERDA"
-WD4:    zs "CSUTORTOK"
-WD5:    zs "PENTEK"
-WD6:    zs "SZOMBAT"
-WD7:    zs "VASARNAP"
+WD1:    zs "MONDAY"
+WD2:    zs "TUESDAY"
+WD3:    zs "WEDNESDAY"
+WD4:    zs "THURSDAY"
+WD5:    zs "FRIDAY"
+WD6:    zs "SATURDAY"
+WD7:    zs "SUNDAY"
 
 ; HDR_PUT: buffer -> D-file at DE (32 cells)
 HDR_PUT:
