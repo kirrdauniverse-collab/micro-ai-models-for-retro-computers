@@ -111,8 +111,13 @@ def main():
     flp = fl - fl.max(1, keepdims=True)
     flp = np.exp(flp); flp /= flp.sum(1, keepdims=True)
     fl_loss = -np.log(np.maximum(flp[np.arange(len(tgt)), tgt], 1e-9)).mean()
-    ilp = il - il.max(1, keepdims=True)
-    ilp = np.exp(ilp.astype(np.float64)); ilp /= ilp.sum(1, keepdims=True)
+    # int8 loss as the device computes it: weights = EXP_LUT[((max-l) >> temp_sh) >> 3]
+    # (v1.2.3 fix: the old metric used raw logits and reported a false 9-11 nats)
+    mx = il.max(1, keepdims=True).astype(np.int64)
+    dd = np.maximum(mx - il.astype(np.int64), 0) >> im.temp_sh
+    kk = np.minimum(dd >> 3, 255)
+    wts = intsim.EXP_LUT[kk].astype(np.float64)
+    ilp = wts / wts.sum(1, keepdims=True)
     int_loss = -np.log(np.maximum(ilp[np.arange(len(tgt)), tgt], 1e-9)).mean()
 
     nparams = int(m.E.size + m.W1.size + m.Wo.size +
