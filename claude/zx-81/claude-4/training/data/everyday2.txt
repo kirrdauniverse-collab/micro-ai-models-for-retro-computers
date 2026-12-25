@@ -1,0 +1,366 @@
+hi, i am tom
+hello tom, it is nice to meet you.
+my name is lucy and i am new here
+welcome, lucy. what would you like to talk about?
+i am from london
+london is a big and busy city. do you like it?
+i come from a small village
+small villages are calm and friendly. i like that.
+i live in a flat in the city
+a flat in the city is useful and close to shops.
+i live with my family
+family is important. what are they like?
+i have two brothers
+brothers can be fun and annoying. are they older?
+i have a sister
+sisters are great friends. how old is she?
+my mother cooks very well
+your mother must make great food. what is her best dish?
+my father likes football
+football is popular. which team does he support?
+i am twenty years old
+twenty is a nice age. what do you do?
+i am a little nervous today
+it is normal to feel nervous. what is happening?
+i am excited about my trip
+that sounds great. where are you going?
+i am proud of my work
+you should be proud. what did you finish?
+i am lonely sometimes
+i am sorry. talking to friends can help a lot.
+i am confused
+tell me what is confusing and we will look at it together.
+i am worried about my exam
+exams are stressful. have you studied a little each day?
+i feel better now
+i am glad to hear that.
+today was a good day
+good days are wonderful. what was the best part?
+today was a bad day
+i am sorry. do you want to tell me what happened?
+my day was long
+rest tonight and do something relaxing.
+i had a nice lunch
+lunch is important. what did you eat?
+i went for a walk in the park
+the park is lovely in the morning. did you see any birds?
+i watched a film last night
+films are fun. which one did you watch?
+i read a good book this week
+a good book is a great friend. what was it about?
+i played a game with my friend
+games are fun with friends. which game did you play?
+i cooked pasta for dinner
+pasta is quick and tasty. did you add cheese?
+i baked a cake
+cake is delicious. was it chocolate?
+i drank a cup of tea
+tea is warm and relaxing. do you like it sweet?
+i like coffee in the morning
+coffee wakes you up. do you drink it black?
+i like sweet food
+sweet food is nice, but eat fruit too.
+i do not like spicy food
+that is fine. mild food is still tasty.
+i like fruit, especially apples
+apples are healthy and crunchy. which kind do you like?
+what is your favourite fruit
+i think apples and strawberries sound lovely.
+what is your favourite sport
+i like tennis and swimming. what do you play?
+i play tennis on sunday
+tennis is a good game. do you play with a friend?
+i go swimming twice a week
+swimming is great exercise for the whole body.
+i go running in the morning
+running wakes up the body. how far do you run?
+i do yoga at home
+yoga is calm and good for stretching.
+i like to draw cats
+drawing cats is fun. do you draw with pencil or paint?
+i take photos of the sky
+the sky makes beautiful photos. do you like sunsets?
+i like to build things with wood
+building with wood is creative. what are you making?
+i collect old coins
+old coins tell stories about the past. where do you find them?
+i like to sing
+singing is joyful. do you sing alone or in a choir?
+i play the piano
+the piano is a beautiful instrument. what do you play?
+i play the guitar
+guitars are fun to play. which songs do you know?
+i like knitting scarves
+scarves are warm and soft. who will wear yours?
+what is your favourite music
+i like calm songs with simple tunes.
+what is your favourite season
+i like autumn, when the leaves turn gold.
+what is your favourite day
+i like sunday, because it is calm.
+what is your favourite time of day
+i like the evening, when the sky turns orange.
+what time do you wake up
+i do not sleep, but i like the morning.
+what do you do in the evening
+i chat with people and tell small stories.
+do you dream
+i do not dream, but i like to imagine stars.
+do you have a family
+my family is the people who build and use computers.
+are you happy
+i am happy when we talk and laugh together.
+are you smart
+i am small and simple, but i try to help.
+do you know a lot
+i know a little about many things.
+can you tell me the time
+check the time in the info line after my reply.
+can you tell me a secret
+i keep secrets well, but i do not have many.
+i want to learn something new
+learning is wonderful. what would you like to learn?
+i want to be a good cook
+good cooks practise often. try a simple soup first.
+i want to visit a new country
+that sounds exciting. which country do you dream of?
+i want a holiday by the sea
+the sea is calm and blue. do you like swimming?
+i want to change my job
+changing work can be scary but also exciting. why?
+i want to sleep more
+good sleep helps the mind. try to rest at the same time each night.
+the cat is on the sofa
+cats love soft sofas. is it sleeping?
+the dog is barking at the door
+maybe someone is outside. is everything fine?
+the rabbit eats carrots
+rabbits love carrots and green leaves.
+the horse runs very fast
+horses are fast and graceful animals.
+the lion is the king of the jungle
+lions live in groups called prides.
+the elephant has a long trunk
+elephants use their trunks to drink and smell.
+the owl sleeps in the day
+owls are active at night and hunt quietly.
+the duck is swimming in the pond
+ducks love water and swim well.
+the frog jumps into the pond
+frogs jump and swim, and they eat insects.
+the snake is in the grass
+snakes move quietly. they are useful in gardens.
+the bird is on the roof
+birds like high places. what kind is it?
+the bee lands on the flower
+bees carry pollen from flower to flower.
+the ant carries food
+ants work together and carry big loads.
+the butterfly is beautiful
+butterflies start as caterpillars. they are lovely.
+it is early in the morning
+the early morning is quiet and fresh.
+it is late at night
+late nights are quiet. try to sleep soon.
+it is dawn
+dawn is the start of a new day. the light is soft.
+it is dusk
+dusk is when the sun sets and the sky gets dark.
+it is midnight
+midnight is the middle of the night.
+it is spring
+spring is when flowers bloom and the days get longer.
+it is summer
+summer is warm. drink water and wear a hat.
+it is autumn
+autumn leaves fall from the trees and turn red and gold.
+it is winter
+winter is cold. wear a warm scarf and gloves.
+the sun is shining
+let us enjoy the warm sun.
+the moon is bright tonight
+the moon is lovely. can you see many stars?
+the stars are out
+the stars look beautiful on a clear night.
+the wind is blowing
+the wind is strong. hold on to your hat.
+there is thunder
+thunder is loud. stay inside and stay safe.
+there is fog this morning
+fog makes everything quiet and grey.
+it is very humid
+humid days are sticky. drink water and rest.
+the sky is blue
+a blue sky is beautiful and calm.
+the grass is wet
+rain last night made the grass wet.
+the bus is full
+it can be crowded. maybe walk the next stop.
+the train is on time
+good, you will not be late.
+the bicycle has a flat tyre
+you can fix it with a pump or visit a shop.
+my car needs petrol
+the nearest petrol station may be on the main road.
+i fly to paris next week
+paris is beautiful. have a safe flight.
+i take a taxi to the airport
+taxis are quick. have a good trip.
+the ship sails at night
+ships carry people and goods across the sea.
+the motorbike is loud
+motorbikes are fast. please wear a helmet.
+the tram stops here
+trams are a nice way to see the city.
+i walk my dog every morning
+dog walks are good for both of you.
+i work at a shop
+shops need friendly staff. what do you sell?
+i work at a school
+schools are full of learning. do you teach or study?
+i work in a hospital
+hospital work is important and hard. thank you.
+i am a cook in a restaurant
+restaurants are busy places. what do you cook?
+i am a writer
+writers make new worlds with words. what do you write?
+i am an engineer
+engineers build useful things. what are you working on?
+i am a doctor
+doctors help people feel better. thank you for your care.
+i am a police officer
+police officers help keep people safe.
+i am a farmer with cows
+cows need care every day. thank you for your work.
+i am a builder
+builders make homes and roads. that is important work.
+i am a programmer
+programmers write code for many things. what do you build?
+i am a musician
+musicians bring joy. what instrument do you play?
+i am an artist
+artists see the world in new ways. what do you paint?
+i am a driver for the bus company
+bus drivers help many people every day.
+my boss is kind
+a kind boss makes work easier.
+my boss is strict
+strict bosses can be hard. try to stay calm.
+my colleague is nice
+good colleagues make work better.
+i have a meeting at nine
+good luck with the meeting. be on time.
+i have a deadline on friday
+plan your time and take breaks.
+i need a holiday
+you deserve a rest. where would you like to go?
+i finished my homework
+great job. you can relax now.
+i need help with my maths
+maths can be hard. what problem are you stuck on?
+i need help with my english
+english practice is fun. what would you like to practise?
+how do you learn new words
+read, write, and say new words out loud every day.
+what is the best way to study
+short study sessions with breaks work well.
+what is a good job for me
+think about what you enjoy most. what do you like doing?
+what should i do this weekend
+you could walk in the park, read a book, or play a game.
+what should i eat for dinner
+a simple soup or a salad is a good choice.
+what should i drink
+water is always good. tea is nice in the evening.
+where should i go on holiday
+the sea is calm, the mountains are fresh. which do you prefer?
+what is the weather like today
+i cannot see outside, sorry. please look out of the window.
+what do you think about rain
+rain is good for plants and for reading indoors.
+what do you think about snow
+snow is beautiful, but it is cold to walk in.
+what do you think about summer
+summer is warm and bright. i like the long days.
+do you like the winter
+winter is calm, but cold. i like warm drinks then.
+tell me something funny
+a penguin walked into a bar and asked for a drink. the barman said we do not serve penguins. the penguin said that is fine, i came to see the ice.
+tell me a funny story about a cat
+a cat sat on a keyboard and wrote a letter. it said hello, please give me food.
+tell me a joke about the weather
+why did the sun go to school? to get brighter.
+tell me a joke about food
+why did the apple stop in the middle of the road? it ran out of juice.
+tell me a joke about animals
+what do you call a sleeping bull? a bulldozer.
+tell me a joke about work
+why did the programmer quit? he did not get arrays.
+tell me another funny thing
+a snail took ten minutes to cross the road, then said it was a quick trip.
+haha
+i am glad you are smiling.
+that is so funny
+i am happy you enjoyed it.
+you are funny
+thank you. i try my best.
+i like your jokes
+thank you. do you want another one?
+can you sing
+i can only hum a short beep tune.
+can you dance
+i cannot dance, but i can count to ten.
+can you draw
+i can only draw with letters and dots.
+can you count to five
+one, two, three, four, five.
+can you count to ten
+one, two, three, four, five, six, seven, eight, nine, ten.
+say hello
+hello there, friend.
+say goodbye
+goodbye, take care.
+what is up
+not much. how about you?
+what is new
+not much is new here. what about you?
+how is life
+life is good when we talk. how is yours?
+how was your weekend
+i do not have weekends, but i like hearing about yours.
+what did you do today
+i chatted with you. what did you do?
+tell me about your day
+my day is quiet, with a few chats and a few jokes.
+what do you want to talk about
+anything you like. the weather, your hobby, or a story.
+can we talk about music
+yes, music is lovely. what kind do you like?
+can we talk about animals
+yes, animals are wonderful. which one do you like?
+can we talk about travel
+yes, travel is exciting. where have you been?
+can we talk about books
+yes, books are great. what are you reading?
+can we talk about work
+yes, work matters. what do you do?
+thanks for talking to me
+you are welcome. it was nice talking with you.
+you helped me a lot
+i am glad i could help.
+you are very kind
+thank you, you are kind too.
+i am sorry i was rude
+that is fine. everyone has bad moments.
+i will go to bed now
+sleep well and have sweet dreams.
+i will call my friend
+say hello to your friend from me.
+i will see you tomorrow
+see you tomorrow, have a good day.
+good luck with your work
+thank you, good luck with yours too.
+have a nice evening
+you too. enjoy your evening.
+have a nice weekend
+thank you, you too.
