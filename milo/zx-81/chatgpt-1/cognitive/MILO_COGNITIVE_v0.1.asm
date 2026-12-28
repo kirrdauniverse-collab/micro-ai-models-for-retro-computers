@@ -172,15 +172,13 @@ FIND_TEXT:
         push    bc
         push    de
         ld      (SCAN_PTR),hl
+        ld      (MATCH_PTR),de
 ft_next:
         ld      hl,(SCAN_PTR)
         ld      a,(hl)
         or      a
         jr      z,ft_miss
-        push    hl
-        pop     bc
-        ex      de,hl
-        ld      hl,(SCAN_PTR)
+        ld      de,(MATCH_PTR)
 ft_cmp:
         ld      a,(de)
         or      a
@@ -193,8 +191,6 @@ ft_cmp:
         inc     de
         jr      ft_cmp
 ft_advance:
-        pop     de
-        push    de
         ld      hl,(SCAN_PTR)
         inc     hl
         ld      (SCAN_PTR),hl
