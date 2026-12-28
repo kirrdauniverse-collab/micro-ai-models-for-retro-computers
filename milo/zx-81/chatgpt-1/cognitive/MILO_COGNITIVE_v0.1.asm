@@ -23,7 +23,10 @@ TMP             equ 0x7A09
 
 MILO_THINK:
         ld      (INPUT_PTR),hl
-        ld      (OUTPUT_PTR),de
+        push    hl
+        ex      de,hl
+        ld      (OUTPUT_PTR),hl
+        pop     hl
         xor     a
         ld      (OUT_COUNT),a
 
@@ -155,7 +158,6 @@ mt_done:
         ld      a,(OUT_COUNT)
         or      a
         jr      z, mt_empty
-        ld      de,0
         add     hl,de
         ld      (hl),0
         ld      a,1
@@ -172,13 +174,17 @@ FIND_TEXT:
         push    bc
         push    de
         ld      (SCAN_PTR),hl
-        ld      (MATCH_PTR),de
+        push    de
+        pop     hl
+        ld      (MATCH_PTR),hl
 ft_next:
         ld      hl,(SCAN_PTR)
         ld      a,(hl)
         or      a
         jr      z,ft_miss
-        ld      de,(MATCH_PTR)
+        ld      hl,(MATCH_PTR)
+        push    hl
+        pop     de
 ft_cmp:
         ld      a,(de)
         or      a
